@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CSS — Suprakshya's ePortfolio</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .demo-panel {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .demo-sublabel {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--pink);
+      margin-bottom: 0.5rem;
+    }
+
+    /* gradient demo */
+    .grad-demo {
+      height: 72px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ff6eb4, #ffb3d9, #ffd6ec);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.72rem;
+      color: #fff;
+      font-weight: 500;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    /* flexbox demo */
+    .flex-demo {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .flex-item {
+      flex: 1;
+      height: 50px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.65rem;
+      font-weight: 500;
+    }
+
+    /* grid demo */
+    .grid-live {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .grid-item {
+      height: 46px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+    }
+
+    /* hover btn */
+    .hover-btn {
+      width: 100%;
+      padding: 0.65rem;
+      background: transparent;
+      border: 2px solid var(--pink);
+      color: var(--pink-dark);
+      border-radius: 25px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .hover-btn:hover {
+      background: var(--pink);
+      color: #fff;
+      transform: scale(1.02);
+      box-shadow: 0 6px 18px rgba(255,110,180,0.35);
+    }
+
+    /* animation */
+    .spin-heart {
+      font-size: 2.5rem;
+      display: block;
+      text-align: center;
+      animation: heart-spin 3s ease-in-out infinite;
+    }
+
+    @keyframes heart-spin {
+      0%   { transform: rotate(0deg) scale(1); }
+      25%  { transform: rotate(10deg) scale(1.2); }
+      50%  { transform: rotate(0deg) scale(1); }
+      75%  { transform: rotate(-10deg) scale(1.2); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .anim-label {
+      text-align: center;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      margin-top: 0.4rem;
+    }
+
+    /* selector table */
+    .sel-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .sel-table th {
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.55rem 0.8rem;
+      border-bottom: 2px solid var(--border);
+      color: var(--pink-dark);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .sel-table td {
+      padding: 0.55rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-dim);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .sel-table tr:last-child td { border-bottom: none; }
+    .sel-table td:first-child { font-family: 'Fira Code', monospace; font-size: 0.75rem; color: var(--pink-dark); }
+    .sel-table td:nth-child(2) { font-family: 'Fira Code', monospace; font-size: 0.73rem; color: var(--text); }
+
+    .hr { border: none; border-top: 2px dashed var(--border); margin: 2.5rem 0; }
+
+    .my-note {
+      background: linear-gradient(135deg, #fff0f7, #ffe8f5);
+      border: 2px dashed var(--pink-light);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      margin-top: 2.5rem;
+      position: relative;
+    }
+
+    .my-note::before {
+      content: '📝 My Notes';
+      position: absolute;
+      top: -0.7rem;
+      left: 1rem;
+      background: var(--pink);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+    }
+
+    .my-note p { font-size: 0.88rem; color: var(--text); line-height: 1.8; font-style: italic; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">suprakshya<span>.dev</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="01-fullstack.html">Full Stack</a></li>
+      <li><a href="02-html.html">HTML</a></li>
+      <li><a href="03-css.html" class="active">CSS</a></li>
+      <li><a href="04-bootstrap.html">Bootstrap</a></li>
+      <li><a href="05-javascript.html">JavaScript</a></li>
+    </ul>
+  </nav>
+
+  <main class="page">
+
+    <header class="page-header">
+      <h1 class="page-title"><em>CSS</em> — Making<br/>Things Look Good</h1>
+      <p class="page-intro">
+        CSS is honestly my favourite part of web development. Once I understood how selectors, Flexbox, and Grid work, I felt like I could build anything visually. This section has <strong>live demos</strong> you can actually interact with, plus the code that makes each one work.
+      </p>
+    </header>
+
+    <!-- ROW 1: Gradient + Flexbox -->
+    <div class="grid-2 f2">
+      <div>
+        <div class="code-block">
+          <div class="code-header">
+            <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+            <span class="code-filename">gradient.css</span>
+          </div>
+          <pre><span class="cm">/* Pink gradient background */</span>
+<span class="kw">.hero</span> {
+  <span class="attr">background</span>:
+    <span class="val">linear-gradient(
+      135deg,
+      #ff6eb4,
+      #ffb3d9,
+      #ffd6ec
+    )</span>;
+  <span class="attr">border-radius</span>: <span class="val">10px</span>;
+  <span class="attr">height</span>: <span class="val">72px</span>;
+}</pre>
+        </div>
+        <div class="demo-panel" style="margin-top:1rem;">
+          <div class="demo-sublabel">✨ Live Output — Gradient</div>
+          <div class="grad-demo">background: linear-gradient(…)</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="code-block">
+          <div class="code-header">
+            <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+            <span class="code-filename">flexbox.css</span>
+          </div>
+          <pre><span class="cm">/* Flexbox equal columns */</span>
+<span class="kw">.row</span> {
+  <span class="attr">display</span>: <span class="val">flex</span>;
+  <span class="attr">gap</span>: <span class="val">0.5rem</span>;
+}
+
+<span class="kw">.col</span> {
+  <span class="attr">flex</span>: <span class="val">1</span>;
+  <span class="cm">/* each takes equal space */</span>
+  <span class="attr">height</span>: <span class="val">50px</span>;
+  <span class="attr">border-radius</span>: <span class="val">8px</span>;
+}</pre>
+        </div>
+        <div class="demo-panel" style="margin-top:1rem;">
+          <div class="demo-sublabel">✨ Live Output — Flexbox</div>
+          <div class="flex-demo">
+            <div class="flex-item" style="background:#ffb3d9;color:#7a3a5a;">flex:1</div>
+            <div class="flex-item" style="background:#ffd6ec;color:#9b5a78;">flex:1</div>
+            <div class="flex-item" style="background:#ff6eb4;color:#fff;">flex:1</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="hr"/>
+
+    <!-- ROW 2: Grid + Hover -->
+    <div class="grid-2 f3">
+      <div>
+        <div class="code-block">
+          <div class="code-header">
+            <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+            <span class="code-filename">grid.css</span>
+          </div>
+          <pre><span class="cm">/* CSS Grid — custom widths */</span>
+<span class="kw">.layout</span> {
+  <span class="attr">display</span>: <span class="val">grid</span>;
+  <span class="attr">grid-template-columns</span>:
+    <span class="val">2fr 1fr 1fr</span>;
+  <span class="attr">gap</span>: <span class="val">0.5rem</span>;
+}
+
+<span class="cm">/* 2fr = twice as wide */</span></pre>
+        </div>
+        <div class="demo-panel" style="margin-top:1rem;">
+          <div class="demo-sublabel">✨ Live Output — Grid (2fr 1fr 1fr)</div>
+          <div class="grid-live">
+            <div class="grid-item" style="background:#ffb3d9;color:#7a3a5a;">2fr</div>
+            <div class="grid-item" style="background:#ffd6ec;color:#9b5a78;">1fr</div>
+            <div class="grid-item" style="background:#ff6eb4;color:#fff;">1fr</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="code-block">
+          <div class="code-header">
+            <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+            <span class="code-filename">hover.css</span>
+          </div>
+          <pre><span class="cm">/* Hover transition */</span>
+<span class="kw">.btn</span> {
+  <span class="attr">background</span>: <span class="val">transparent</span>;
+  <span class="attr">border</span>: <span class="val">2px solid #ff6eb4</span>;
+  <span class="attr">transition</span>: <span class="val">all 0.3s ease</span>;
+}
+
+<span class="kw">.btn:hover</span> {
+  <span class="attr">background</span>: <span class="val">#ff6eb4</span>;
+  <span class="attr">color</span>: <span class="val">#fff</span>;
+  <span class="attr">transform</span>: <span class="val">scale(1.02)</span>;
+}</pre>
+        </div>
+        <div class="demo-panel" style="margin-top:1rem;">
+          <div class="demo-sublabel">✨ Live Output — hover over me!</div>
+          <button class="hover-btn">Hover Over Me 🌸</button>
+        </div>
+      </div>
+    </div>
+
+    <hr class="hr"/>
+
+    <!-- ROW 3: Animation -->
+    <div class="grid-2 f4">
+      <div>
+        <div class="code-block">
+          <div class="code-header">
+            <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+            <span class="code-filename">animation.css</span>
+          </div>
+          <pre><span class="cm">/* CSS @keyframes animation */</span>
+<span class="kw">.heart</span> {
+  <span class="attr">animation</span>:
+    <span class="val">pulse 3s ease-in-out infinite</span>;
+}
+
+<span class="kw">@keyframes</span> pulse {
+  <span class="attr">0%</span>, <span class="attr">100%</span> {
+    <span class="attr">transform</span>: <span class="val">scale(1)</span>;
+  }
+  <span class="attr">25%</span> {
+    <span class="attr">transform</span>:
+      <span class="val">rotate(10deg) scale(1.2)</span>;
+  }
+  <span class="attr">75%</span> {
+    <span class="attr">transform</span>:
+      <span class="val">rotate(-10deg) scale(1.2)</span>;
+  }
+}</pre>
+        </div>
+      </div>
+
+      <div class="demo-panel" style="justify-content:center;align-items:center;min-height:180px;">
+        <div class="demo-sublabel" style="text-align:center;">✨ Live Output — CSS Animation</div>
+        <span class="spin-heart">🌸</span>
+        <p class="anim-label">@keyframes — rotating & scaling every 3s</p>
+      </div>
+    </div>
+
+    <!-- Selector table -->
+    <div class="card f4" style="margin-top:2.5rem;">
+      <h3 style="font-family:'Playfair Display',serif;font-weight:700;margin-bottom:0.3rem;">CSS Selectors Cheatsheet 📋</h3>
+      <p style="font-size:0.82rem;color:var(--text-dim);margin-bottom:1rem;">The different ways to target elements in CSS.</p>
+      <table class="sel-table">
+        <thead><tr><th>Selector Type</th><th>Example</th><th>What it targets</th></tr></thead>
+        <tbody>
+          <tr><td>Element</td><td>p { }</td><td>All paragraph tags on the page</td></tr>
+          <tr><td>Class</td><td>.card { }</td><td>Any element with class="card"</td></tr>
+          <tr><td>ID</td><td>#header { }</td><td>One specific element with id="header"</td></tr>
+          <tr><td>Hover state</td><td>a:hover { }</td><td>A link when the mouse is over it</td></tr>
+          <tr><td>Descendant</td><td>nav a { }</td><td>Any link inside a nav element</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="hr"/>
+
+    <!-- CSS Variables -->
+    <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;margin-bottom:1.2rem;" class="f4">
+      CSS Variables (Custom Properties) 🎨
+    </h2>
+
+    <div class="grid-2 f4">
+      <div class="code-block">
+        <div class="code-header">
+          <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+          <span class="code-filename">variables.css</span>
+        </div>
+        <pre><span class="cm">/* Define variables on :root
+   so they work everywhere */</span>
+<span class="kw">:root</span> {
+  <span class="attr">--pink</span>:       <span class="val">#ff6eb4</span>;
+  <span class="attr">--pink-light</span>: <span class="val">#ffb3d9</span>;
+  <span class="attr">--bg</span>:         <span class="val">#fff8fc</span>;
+  <span class="attr">--text</span>:       <span class="val">#2d1f2a</span>;
+}
+
+<span class="cm">/* Use them with var() */</span>
+<span class="kw">.card</span> {
+  <span class="attr">background</span>: <span class="val">var(--bg)</span>;
+  <span class="attr">border</span>: <span class="val">2px solid var(--pink-light)</span>;
+  <span class="attr">color</span>: <span class="val">var(--text)</span>;
+}
+
+<span class="cm">/* Change one variable = updates
+   everywhere it's used! */</span></pre>
+      </div>
+
+      <div class="demo-panel">
+        <div class="demo-sublabel">✨ Why CSS Variables are useful</div>
+        <div style="display:flex;flex-direction:column;gap:0.8rem;margin-top:0.5rem;">
+          <div style="background:#fff0f7;border:2px solid #ffd6ec;border-radius:8px;padding:0.8rem;font-size:0.8rem;color:#d63384;">
+            🎨 <strong>One place to change colours</strong> — if I want to change the pink across the whole site, I update <code>--pink</code> once and it changes everywhere
+          </div>
+          <div style="background:#fff0f7;border:2px solid #ffd6ec;border-radius:8px;padding:0.8rem;font-size:0.8rem;color:#d63384;">
+            🔁 <strong>Reusable</strong> — use the same colour or spacing value in hundreds of places without copy-pasting
+          </div>
+          <div style="background:#fff0f7;border:2px solid #ffd6ec;border-radius:8px;padding:0.8rem;font-size:0.8rem;color:#d63384;">
+            🌙 <strong>Dark mode</strong> — swap variable values based on user preference to instantly change the whole theme
+          </div>
+          <div style="background:#fff0f7;border:2px solid #ffd6ec;border-radius:8px;padding:0.8rem;font-size:0.8rem;color:#d63384;">
+            📖 <strong>Readable</strong> — <code>var(--pink)</code> is much clearer than <code>#ff6eb4</code> when reading your code
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Responsive design -->
+    <div class="card f4" style="margin-top:2rem;">
+      <h3 style="font-family:'Playfair Display',serif;font-weight:700;margin-bottom:0.4rem;">Responsive Design with @media 📱</h3>
+      <p style="font-size:0.85rem;color:var(--text-dim);margin-bottom:1rem;">Responsive design means the layout changes depending on the screen size. CSS <code>@media</code> queries let you write different styles for different screen widths.</p>
+      <div class="grid-2">
+        <div class="code-block">
+          <div class="code-header">
+            <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+            <span class="code-filename">responsive.css</span>
+          </div>
+          <pre><span class="cm">/* Default: 3 columns
+   on large screens */</span>
+<span class="kw">.grid</span> {
+  <span class="attr">display</span>: <span class="val">grid</span>;
+  <span class="attr">grid-template-columns</span>:
+    <span class="val">repeat(3, 1fr)</span>;
+}
+
+<span class="cm">/* On screens smaller
+   than 768px: 1 column */</span>
+<span class="kw">@media</span> (max-width: <span class="val">768px</span>) {
+  <span class="kw">.grid</span> {
+    <span class="attr">grid-template-columns</span>:
+      <span class="val">1fr</span>;
+  }
+}</pre>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.7rem;justify-content:center;">
+          <div style="background:var(--pink-pale);border:2px solid var(--border);border-radius:8px;padding:0.8rem;">
+            <div style="font-size:0.72rem;font-weight:700;color:var(--pink-dark);margin-bottom:0.4rem;">🖥️ Desktop (768px+)</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.3rem;">
+              <div style="background:var(--pink);border-radius:4px;height:28px;"></div>
+              <div style="background:var(--pink-light);border-radius:4px;height:28px;"></div>
+              <div style="background:var(--pink);border-radius:4px;height:28px;"></div>
+            </div>
+            <div style="font-size:0.7rem;color:var(--text-dim);margin-top:0.4rem;">3 columns side by side</div>
+          </div>
+          <div style="background:var(--pink-pale);border:2px solid var(--border);border-radius:8px;padding:0.8rem;">
+            <div style="font-size:0.72rem;font-weight:700;color:var(--pink-dark);margin-bottom:0.4rem;">📱 Mobile (&lt;768px)</div>
+            <div style="display:grid;grid-template-columns:1fr;gap:0.3rem;max-width:100px;">
+              <div style="background:var(--pink);border-radius:4px;height:18px;"></div>
+              <div style="background:var(--pink-light);border-radius:4px;height:18px;"></div>
+              <div style="background:var(--pink);border-radius:4px;height:18px;"></div>
+            </div>
+            <div style="font-size:0.7rem;color:var(--text-dim);margin-top:0.4rem;">Stacked in 1 column</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 4: Real-world profile card -->
+    <hr class="hr"/>
+
+    <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;margin-bottom:0.4rem;" class="f4">
+      Real-World Styled Card 🃏
+    </h2>
+    <p style="font-size:0.85rem;color:var(--text-dim);margin-bottom:1.2rem;" class="f4">
+      This shows how multiple CSS properties work <em>together</em> on a real component the kind of thing you'd actually see on a website. Hover over the card to see the effect!
+    </p>
+
+    <div class="grid-2 f4">
+      <div class="code-block">
+        <div class="code-header">
+          <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+          <span class="code-filename">card.css</span>
+        </div>
+        <pre><span class="cm">/* Profile card — multiple
+   CSS properties together */</span>
+
+<span class="kw">.profile-card</span> {
+  <span class="attr">background</span>: <span class="val">#ffffff</span>;
+  <span class="attr">border-radius</span>: <span class="val">16px</span>;
+  <span class="attr">border</span>: <span class="val">2px solid #ffd6ec</span>;
+  <span class="attr">padding</span>: <span class="val">1.5rem</span>;
+  <span class="attr">text-align</span>: <span class="val">center</span>;
+
+  <span class="cm">/* shadow for depth */</span>
+  <span class="attr">box-shadow</span>:
+    <span class="val">0 4px 20px rgba(255,110,180,0.1)</span>;
+
+  <span class="cm">/* smooth hover effect */</span>
+  <span class="attr">transition</span>: <span class="val">transform 0.3s,
+    box-shadow 0.3s</span>;
+}
+
+<span class="kw">.profile-card:hover</span> {
+  <span class="attr">transform</span>: <span class="val">translateY(-6px)</span>;
+  <span class="attr">box-shadow</span>:
+    <span class="val">0 12px 32px rgba(255,110,180,0.2)</span>;
+}
+
+<span class="kw">.avatar</span> {
+  <span class="attr">width</span>: <span class="val">70px</span>; <span class="attr">height</span>: <span class="val">70px</span>;
+  <span class="attr">border-radius</span>: <span class="val">50%</span>;
+  <span class="attr">background</span>: <span class="val">linear-gradient(
+    135deg, #ff6eb4, #ffb3d9)</span>;
+  <span class="attr">margin</span>: <span class="val">0 auto 0.8rem</span>;
+
+  <span class="cm">/* flexbox to centre icon */</span>
+  <span class="attr">display</span>: <span class="val">flex</span>;
+  <span class="attr">align-items</span>: <span class="val">center</span>;
+  <span class="attr">justify-content</span>: <span class="val">center</span>;
+}</pre>
+      </div>
+
+      <div class="demo-panel" style="justify-content:center;align-items:center;">
+        <div class="demo-sublabel" style="text-align:center;width:100%;">✨ Live Output — hover over the card!</div>
+
+        <!-- Live profile card -->
+        <div style="
+          background:#ffffff;
+          border-radius:16px;
+          border:2px solid #ffd6ec;
+          padding:1.5rem;
+          text-align:center;
+          box-shadow:0 4px 20px rgba(255,110,180,0.1);
+          transition:transform 0.3s, box-shadow 0.3s;
+          width:200px;
+          cursor:pointer;
+        "
+        onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 12px 32px rgba(255,110,180,0.25)'"
+        onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 4px 20px rgba(255,110,180,0.1)'">
+          <div style="
+            width:70px;height:70px;
+            border-radius:50%;
+            background:linear-gradient(135deg,#ff6eb4,#ffb3d9);
+            margin:0 auto 0.8rem;
+            display:flex;align-items:center;justify-content:center;
+            font-size:1.8rem;
+          ">🌸</div>
+          <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:0.95rem;color:#2d1f2a;margin-bottom:0.3rem;">Suprakshya</div>
+          <div style="font-size:0.75rem;color:#9b7a8e;margin-bottom:0.8rem;">Full Stack Student</div>
+          <div style="
+            display:inline-block;
+            background:#fff0f7;
+            border:1px solid #ffd6ec;
+            color:#d63384;
+            font-size:0.7rem;
+            font-weight:700;
+            padding:0.2rem 0.7rem;
+            border-radius:20px;
+          ">Year 1 🎀</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="explain f4" style="margin-top:1.5rem;">
+      <h4>CSS properties used in this card</h4>
+      <ul>
+        <li><strong style="color:var(--text)">border-radius: 50%</strong> — makes the avatar a perfect circle (any element becomes circular when width and height are equal and border-radius is 50%)</li>
+        <li><strong style="color:var(--text)">box-shadow</strong> — adds a soft pink drop shadow beneath the card to give it depth and lift it off the page</li>
+        <li><strong style="color:var(--text)">transition</strong> — smoothly animates the transform and box-shadow changes when hovering, instead of jumping instantly</li>
+        <li><strong style="color:var(--text)">transform: translateY(-6px)</strong> — moves the card 6px upward on hover, creating a satisfying "lift" effect</li>
+        <li><strong style="color:var(--text)">Flexbox on the avatar</strong> — centres the emoji perfectly inside the circle using display:flex + align-items + justify-content</li>
+      </ul>
+    </div>
+
+    <div class="my-note f4">
+      <p>
+        CSS took me the longest to get my head around especially Flexbox! I kept confusing justify content and align-items. The thing that finally helped was thinking of it as: justify content works along the main axis (horizontal for a row), and align-items works on the cross axis (vertical). Once that clicked, it all made sense. Grid is even more powerful but also more complex, I'm still learning it properly 😅
+      </p>
+    </div>
+
+
+  </main>
+
+  <footer>Made with 🩷 by Suprakshya &nbsp;·&nbsp; <span>Full Stack Development</span></footer>
+
+</body>
+</html>

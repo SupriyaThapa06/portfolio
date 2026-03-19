@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HTML — Suprakshya's ePortfolio</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .browser-mock {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(255,110,180,0.1);
+    }
+
+    .browser-bar {
+      background: #f3e8f0;
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .browser-bar .dot { background: #ddb3c8; }
+    .browser-url {
+      margin-left: 0.6rem;
+      background: #fff;
+      border: 1px solid #eac8db;
+      border-radius: 6px;
+      padding: 0.2rem 0.7rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.68rem;
+      color: #9b7a8e;
+      flex: 1;
+    }
+
+    .preview-body {
+      padding: 1.2rem 1.5rem 1.5rem;
+      color: #2d1f2a;
+      font-family: Georgia, serif;
+      font-size: 0.85rem;
+    }
+
+    .preview-nav {
+      background: #ffd6ec;
+      margin: -1.2rem -1.5rem 1rem;
+      padding: 0.6rem 1.2rem;
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+    }
+
+    .preview-nav .brand { font-weight: 700; color: #d63384; font-size: 0.88rem; font-family: sans-serif; }
+    .preview-nav a { color: #d63384; text-decoration: none; font-size: 0.78rem; font-family: sans-serif; }
+    .preview-body h2 { font-size: 1.05rem; margin-bottom: 0.4rem; color: #2d1f2a; }
+    .preview-body p  { font-size: 0.8rem; color: #7a5a6e; line-height: 1.5; margin-bottom: 0.5rem; }
+    .preview-footer {
+      background: #fff0f7;
+      margin: 0.8rem -1.5rem -1.5rem;
+      padding: 0.5rem 1.2rem;
+      font-size: 0.72rem;
+      color: #b88aa8;
+      font-family: sans-serif;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Form preview */
+    .form-preview {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+      box-shadow: 0 4px 20px rgba(255,110,180,0.08);
+    }
+
+    .form-preview h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--pink-dark);
+    }
+
+    .form-preview label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      margin-bottom: 0.25rem;
+    }
+
+    .form-preview input,
+    .form-preview textarea,
+    .form-preview select {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      margin-bottom: 0.9rem;
+      font-family: 'Nunito', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-preview input:focus,
+    .form-preview textarea:focus { border-color: var(--pink); }
+
+    .form-preview button {
+      background: var(--pink);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1.3rem;
+      border-radius: 20px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    /* tag reference */
+    .tag-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.5rem 1.2rem;
+      align-items: baseline;
+    }
+
+    .t-name {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78rem;
+      color: var(--pink-dark);
+      background: var(--soft);
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .t-desc {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .tag-grid > *:nth-last-child(-n+2) > * { border-bottom: none; }
+    .tag-grid > *:nth-last-child(-n+2) { border-bottom: none; }
+
+    .my-note {
+      background: linear-gradient(135deg, #fff0f7, #ffe8f5);
+      border: 2px dashed var(--pink-light);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      margin-top: 2.5rem;
+      position: relative;
+    }
+
+    .my-note::before {
+      content: '📝 My Notes';
+      position: absolute;
+      top: -0.7rem;
+      left: 1rem;
+      background: var(--pink);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+    }
+
+    .my-note p {
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.8;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">suprakshya<span>.dev</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="01-fullstack.html">Full Stack</a></li>
+      <li><a href="02-html.html" class="active">HTML</a></li>
+      <li><a href="03-css.html">CSS</a></li>
+      <li><a href="04-bootstrap.html">Bootstrap</a></li>
+      <li><a href="05-javascript.html">JavaScript</a></li>
+    </ul>
+  </nav>
+
+  <main class="page">
+
+    <header class="page-header">
+      <h1 class="page-title"><em>HTML</em> — Building<br/>the Structure</h1>
+      <p class="page-intro">
+        HTML stands for HyperText Markup Language and it's the very first thing I learned on this course. It's basically the <strong>skeleton</strong> of a webpage without it there's nothing for CSS to style or JavaScript to interact with. The big thing I've learned is the difference between just using <code>&lt;div&gt;</code> for everything vs using <strong>semantic tags</strong> that actually describe the content.
+      </p>
+    </header>
+
+    <!-- EXAMPLE 1 -->
+    <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;margin-bottom:1.2rem;color:var(--text);" class="f2">
+      Semantic Page Structure 🏗️
+    </h2>
+
+    <div class="grid-2 f2">
+      <div class="code-block">
+        <div class="code-header">
+          <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+          <span class="code-filename">index.html</span>
+        </div>
+        <pre><span class="cm">&lt;!-- Semantic structure --&gt;</span>
+
+<span class="tag">&lt;header&gt;</span>
+  <span class="tag">&lt;nav&gt;</span>
+    <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"/"</span><span class="tag">&gt;</span>Home<span class="tag">&lt;/a&gt;</span>
+    <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"/about"</span><span class="tag">&gt;</span>About<span class="tag">&lt;/a&gt;</span>
+  <span class="tag">&lt;/nav&gt;</span>
+<span class="tag">&lt;/header&gt;</span>
+
+<span class="tag">&lt;main&gt;</span>
+  <span class="tag">&lt;section&gt;</span>
+    <span class="tag">&lt;h2&gt;</span>Welcome!<span class="tag">&lt;/h2&gt;</span>
+    <span class="tag">&lt;p&gt;</span>This is my page.<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/section&gt;</span>
+<span class="tag">&lt;/main&gt;</span>
+
+<span class="tag">&lt;footer&gt;</span>
+  <span class="tag">&lt;p&gt;</span>&amp;copy; 2025 Suprakshya<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/footer&gt;</span></pre>
+      </div>
+
+      <div>
+        <div class="browser-mock">
+          <div class="browser-bar">
+            <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+            <div class="browser-url">localhost/index.html</div>
+          </div>
+          <div class="preview-body">
+            <div class="preview-nav">
+              <span class="brand">🌸 MySite</span>
+              <a href="#">Home</a>
+              <a href="#">About</a>
+            </div>
+            <h2>Welcome!</h2>
+            <p>This is my page. You can see the navigation at the top and the footer at the bottom, all using proper semantic HTML tags.</p>
+            <div class="preview-footer">© 2025 Suprakshya</div>
+          </div>
+        </div>
+
+        <div class="explain" style="margin-top:1rem;">
+          <h4>Tags used and what they do</h4>
+          <div class="tag-grid">
+            <span class="t-name">&lt;header&gt;</span>    <span class="t-desc">Top of the page — holds the logo and nav</span>
+            <span class="t-name">&lt;nav&gt;</span>       <span class="t-desc">Navigation links — screen readers identify this as a menu</span>
+            <span class="t-name">&lt;main&gt;</span>      <span class="t-desc">The main content area — only one per page</span>
+            <span class="t-name">&lt;section&gt;</span>   <span class="t-desc">Groups related content together</span>
+            <span class="t-name">&lt;footer&gt;</span>    <span class="t-desc">Bottom of page — copyright, links etc</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXAMPLE 2 -->
+    <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;margin:3rem 0 1.2rem;color:var(--text);" class="f3">
+      HTML Form 📬
+    </h2>
+
+    <div class="grid-2 f3">
+      <div class="code-block">
+        <div class="code-header">
+          <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+          <span class="code-filename">contact.html</span>
+        </div>
+        <pre><span class="tag">&lt;form</span> <span class="attr">action</span>=<span class="val">"/submit"</span>
+      <span class="attr">method</span>=<span class="val">"POST"</span><span class="tag">&gt;</span>
+
+  <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="val">"name"</span><span class="tag">&gt;</span>
+    Your Name
+  <span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;input</span>
+    <span class="attr">type</span>=<span class="val">"text"</span>
+    <span class="attr">id</span>=<span class="val">"name"</span>
+    <span class="attr">placeholder</span>=<span class="val">"Suprakshya..."</span>
+    <span class="attr">required</span> <span class="tag">/&gt;</span>
+
+  <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="val">"email"</span><span class="tag">&gt;</span>Email<span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;input</span>
+    <span class="attr">type</span>=<span class="val">"email"</span>
+    <span class="attr">id</span>=<span class="val">"email"</span>
+    <span class="attr">required</span> <span class="tag">/&gt;</span>
+
+  <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="val">"msg"</span><span class="tag">&gt;</span>Message<span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;textarea</span> <span class="attr">id</span>=<span class="val">"msg"</span>
+    <span class="attr">rows</span>=<span class="val">"3"</span><span class="tag">&gt;&lt;/textarea&gt;</span>
+
+  <span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="val">"submit"</span><span class="tag">&gt;</span>
+    Send 🌸
+  <span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;/form&gt;</span></pre>
+      </div>
+
+      <div class="form-preview">
+        <h3>Contact Me 💌</h3>
+        <label>Your Name</label>
+        <input type="text" id="form-name" placeholder="Suprakshya..."/>
+        <label>Email</label>
+        <input type="email" id="form-email" placeholder="suprakshya@gmail.com"/>
+        <label>Message</label>
+        <textarea rows="3" id="form-msg" placeholder="Say hi! 🌸"></textarea>
+        <button type="button" onclick="sendForm()">Send 🌸</button>
+        <div id="form-toast" style="
+          display:none;
+          margin-top:0.8rem;
+          background: linear-gradient(135deg,#fff0f7,#ffe4f3);
+          border: 2px solid var(--pink-light);
+          border-radius: 10px;
+          padding: 0.7rem 1rem;
+          font-size: 0.82rem;
+          color: var(--pink-dark);
+          font-weight: 700;
+          text-align:center;
+          animation: fadeUp 0.3s ease;
+        ">🌸 Thanks for your message! I'll get back to you soon 💌</div>
+      </div>
+    </div>
+
+    <div class="explain f4">
+      <h4>What I learned about forms</h4>
+      <ul>
+        <li><strong style="color:var(--text)">method="POST"</strong> hides the form data from the URL — use this for sensitive info like passwords</li>
+        <li><strong style="color:var(--text)">label for="id"</strong> links the label to its input — clicking the label focuses the input, which is more accessible</li>
+        <li><strong style="color:var(--text)">type="email"</strong> makes the browser automatically check it's a valid email format before submitting</li>
+        <li><strong style="color:var(--text)">required</strong> stops the form submitting if the field is empty — no JavaScript needed!</li>
+      </ul>
+    </div>
+
+    <div class="my-note f4">
+      <p>
+        At first I used &lt;div&gt; for literally everything because I didn't know better. Then I learned about semantic HTML and it honestly changed how I think about structure. Using &lt;nav&gt; instead of &lt;div class="nav"&gt; means screen readers and search engines actually understand what the element is for. It's a small change but it makes a big difference for accessibility. 🌸
+      </p>
+    </div>
+
+    <!-- EXAMPLE 3: HTML Table -->
+    <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;margin:3rem 0 1.2rem;color:var(--text);" class="f3">
+      HTML Table 📊
+    </h2>
+
+    <div class="grid-2 f3">
+      <div class="code-block">
+        <div class="code-header">
+          <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+          <span class="code-filename">table.html</span>
+        </div>
+        <pre><span class="tag">&lt;table&gt;</span>
+  <span class="tag">&lt;thead&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;th&gt;</span>Technology<span class="tag">&lt;/th&gt;</span>
+      <span class="tag">&lt;th&gt;</span>Type<span class="tag">&lt;/th&gt;</span>
+      <span class="tag">&lt;th&gt;</span>Used For<span class="tag">&lt;/th&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/thead&gt;</span>
+  <span class="tag">&lt;tbody&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;td&gt;</span>HTML<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>Markup<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>Structure<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;td&gt;</span>CSS<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>Stylesheet<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>Styling<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;td&gt;</span>JavaScript<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>Language<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>Behaviour<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/tbody&gt;</span>
+<span class="tag">&lt;/table&gt;</span></pre>
+      </div>
+
+      <div>
+        <div style="background:#fff;border:2px solid var(--border);border-radius:12px;overflow:hidden;">
+          <div style="background:#f3e8f0;padding:0.5rem 1rem;border-bottom:1px solid var(--border);font-family:'Fira Code',monospace;font-size:0.68rem;color:#9b7a8e;display:flex;gap:0.4rem;align-items:center;">
+            <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+            &nbsp;Table Preview
+          </div>
+          <div style="padding:1.2rem;">
+            <table style="width:100%;border-collapse:collapse;font-size:0.82rem;font-family:sans-serif;">
+              <thead>
+                <tr style="background:#ffd6ec;">
+                  <th style="padding:0.5rem 0.8rem;text-align:left;color:#d63384;font-weight:700;">Technology</th>
+                  <th style="padding:0.5rem 0.8rem;text-align:left;color:#d63384;font-weight:700;">Type</th>
+                  <th style="padding:0.5rem 0.8rem;text-align:left;color:#d63384;font-weight:700;">Used For</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom:1px solid #ffd6ec;">
+                  <td style="padding:0.5rem 0.8rem;color:#2d1f2a;">HTML</td>
+                  <td style="padding:0.5rem 0.8rem;color:#9b7a8e;">Markup</td>
+                  <td style="padding:0.5rem 0.8rem;color:#9b7a8e;">Structure</td>
+                </tr>
+                <tr style="border-bottom:1px solid #ffd6ec;background:#fff8fc;">
+                  <td style="padding:0.5rem 0.8rem;color:#2d1f2a;">CSS</td>
+                  <td style="padding:0.5rem 0.8rem;color:#9b7a8e;">Stylesheet</td>
+                  <td style="padding:0.5rem 0.8rem;color:#9b7a8e;">Styling</td>
+                </tr>
+                <tr>
+                  <td style="padding:0.5rem 0.8rem;color:#2d1f2a;">JavaScript</td>
+                  <td style="padding:0.5rem 0.8rem;color:#9b7a8e;">Language</td>
+                  <td style="padding:0.5rem 0.8rem;color:#9b7a8e;">Behaviour</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="explain" style="margin-top:1rem;">
+          <h4>Table tags explained</h4>
+          <ul>
+            <li><strong style="color:var(--text)">&lt;table&gt;</strong> — the container for the whole table</li>
+            <li><strong style="color:var(--text)">&lt;thead&gt;</strong> — the header section, usually bold column titles</li>
+            <li><strong style="color:var(--text)">&lt;tbody&gt;</strong> — the main body of data rows</li>
+            <li><strong style="color:var(--text)">&lt;tr&gt;</strong> — a table row</li>
+            <li><strong style="color:var(--text)">&lt;th&gt;</strong> — a header cell (bold by default)</li>
+            <li><strong style="color:var(--text)">&lt;td&gt;</strong> — a data cell</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- HTML Attributes section -->
+    <div class="card f4" style="margin-top:2.5rem;">
+      <h3 style="font-family:'Playfair Display',serif;font-weight:700;margin-bottom:0.4rem;">HTML Attributes 🏷️</h3>
+      <p style="font-size:0.85rem;color:var(--text-dim);margin-bottom:1rem;">Attributes give extra information to HTML elements. They go inside the opening tag and follow the format <code>name="value"</code>.</p>
+      <table style="width:100%;border-collapse:collapse;font-size:0.82rem;">
+        <thead>
+          <tr>
+            <th style="text-align:left;padding:0.5rem 0.8rem;border-bottom:2px solid var(--border);color:var(--pink-dark);font-family:'Playfair Display',serif;">Attribute</th>
+            <th style="text-align:left;padding:0.5rem 0.8rem;border-bottom:2px solid var(--border);color:var(--pink-dark);font-family:'Playfair Display',serif;">Example</th>
+            <th style="text-align:left;padding:0.5rem 0.8rem;border-bottom:2px solid var(--border);color:var(--pink-dark);font-family:'Playfair Display',serif;">What it does</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:0.5rem 0.8rem;font-family:'Fira Code',monospace;font-size:0.75rem;color:var(--pink-dark);">href</td>
+            <td style="padding:0.5rem 0.8rem;font-family:'Fira Code',monospace;font-size:0.75rem;color:var(--text);">&lt;a href="page.html"&gt;</td>
+            <td style="padding:0.5rem 0.8rem;color:var(--text-dim);">Sets where a link goes</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);background:var(--pink-pale);">
+            <td style="padding:0.5rem 0.8rem;font-family:'Fira Code',monospace;font-size:0.75rem;color:var(--pink-dark);">src</td>
+            <td style="padding:0.5rem 0.8rem;font-family:'Fira Code',monospace;font-size:0.75rem;color:var(--text);">&lt;img src="photo.jpg"&gt;</td>
+            <td style="padding:0.5rem 0.8rem;color:var(--text-dim);">Sets the source file for an image</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:0.5rem 0.8rem;font-family:'Fira Code',monospace;font-size:0.75rem;color:var(--pink-dark);">class</td>
+            <td style="padding:0.5rem 0.8rem;font-family:'Fira Code',monospace;font-size:0.75rem;color:var(--text);">&lt;div class="card"&gt;</td>
+            <td style="padding:0.5rem 0.8rem;color:var(--text-dim);">Adds a CSS class to style the element</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);background:var(--pink-pale);">
+            <td style="padding:0.5rem 0.8rem;font-family:'Fira Code',monospace;font-size:0.75rem;color:var(--pink-dark);">id</td>
+            <td style="padding:0.5rem 0.8rem;font-family:'Fira Code',monospace;font-size:0.75rem;color:var(--text);">&lt;div id="header"&gt;</td>
+            <td style="padding:0.5rem 0.8rem;color:var(--text-dim);">Gives a unique name — used in CSS and JS</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:0.5rem 0.8rem;font-family:'Fira Code',monospace;font-size:0.75rem;color:var(--pink-dark);">alt</td>
+            <td style="padding:0.5rem 0.8rem;font-family:'Fira Code',monospace;font-size:0.75rem;color:var(--text);">&lt;img alt="My photo"&gt;</td>
+            <td style="padding:0.5rem 0.8rem;color:var(--text-dim);">Describes an image for screen readers</td>
+          </tr>
+          <tr>
+            <td style="padding:0.5rem 0.8rem;font-family:'Fira Code',monospace;font-size:0.75rem;color:var(--pink-dark);">placeholder</td>
+            <td style="padding:0.5rem 0.8rem;font-family:'Fira Code',monospace;font-size:0.75rem;color:var(--text);">&lt;input placeholder="..."&gt;</td>
+            <td style="padding:0.5rem 0.8rem;color:var(--text-dim);">Hint text shown inside an empty input</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+
+  </main>
+
+  <footer>Made with 🩷 by Suprakshya &nbsp;·&nbsp; <span>Full Stack Development</span></footer>
+
+  <script>
+    function sendForm() {
+      const nameEl  = document.getElementById('form-name');
+      const emailEl = document.getElementById('form-email');
+      const msgEl   = document.getElementById('form-msg');
+      const toast   = document.getElementById('form-toast');
+
+      const name    = nameEl.value.trim();
+      const email   = emailEl.value.trim();
+      const message = msgEl.value.trim();
+
+      // reset border colours first
+      nameEl.style.borderColor  = '';
+      emailEl.style.borderColor = '';
+      msgEl.style.borderColor   = '';
+
+      // validate each field
+      let errors = [];
+
+      if (!name) {
+        nameEl.style.borderColor = '#c0392b';
+        errors.push('name');
+      }
+
+      // proper email format check using regex
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email || !emailRegex.test(email)) {
+        emailEl.style.borderColor = '#c0392b';
+        errors.push('email');
+      }
+
+      if (!message) {
+        msgEl.style.borderColor = '#c0392b';
+        errors.push('message');
+      }
+
+      // if any errors, show message and stop
+      if (errors.length > 0) {
+        let errorMsg = '⚠️ ';
+        if (errors.includes('email') && email) {
+          errorMsg += 'Please enter a valid email address (e.g. name@example.com)';
+        } else {
+          errorMsg += 'Please fill in all highlighted fields.';
+        }
+        toast.textContent = errorMsg;
+        toast.style.background = '#fff5f5';
+        toast.style.borderColor = '#c0392b';
+        toast.style.color = '#c0392b';
+        toast.style.display = 'block';
+        return;
+      }
+
+      // all good — show success
+      toast.textContent = '🌸 Thanks for your message, ' + name + '! I\'ll get back to you soon 💌';
+      toast.style.background = 'linear-gradient(135deg,#fff0f7,#ffe4f3)';
+      toast.style.borderColor = 'var(--pink-light)';
+      toast.style.color = 'var(--pink-dark)';
+      toast.style.display = 'block';
+
+      // clear the form
+      nameEl.value  = '';
+      emailEl.value = '';
+      msgEl.value   = '';
+
+      // hide toast after 4 seconds
+      setTimeout(() => toast.style.display = 'none', 4000);
+    }
+  </script>
+
+</body>
+</html>

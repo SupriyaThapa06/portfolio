@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bootstrap — Suprakshya's ePortfolio</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    .bs-preview {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(255,110,180,0.1);
+    }
+
+    .bs-preview-bar {
+      background: #f3e8f0;
+      padding: 0.5rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-bottom: 1px solid var(--border);
+      font-family: 'Fira Code', monospace;
+      font-size: 0.68rem;
+      color: #9b7a8e;
+    }
+
+    .bs-preview-bar .dot { background: #ddb3c8; }
+
+    .bs-inner { padding: 1.2rem; }
+
+    .bp-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .bp-tag {
+      background: var(--pink-pale);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 0.6rem 1rem;
+      text-align: center;
+      min-width: 80px;
+    }
+
+    .bp-name { font-family: 'Fira Code', monospace; font-size: 0.8rem; color: var(--pink-dark); font-weight: 700; display: block; }
+    .bp-val  { font-size: 0.7rem; color: var(--text-dim); font-family: 'Fira Code', monospace; }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .compare-table th {
+      text-align: left;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.55rem 0.8rem;
+      border-bottom: 2px solid var(--border);
+      color: var(--pink-dark);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .compare-table td {
+      padding: 0.5rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-dim);
+      vertical-align: top;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table td:first-child { color: var(--text); font-weight: 600; }
+    .yes { color: #d63384; font-weight: 700; }
+    .no  { color: #9b7a8e; }
+
+    .my-note {
+      background: linear-gradient(135deg, #fff0f7, #ffe8f5);
+      border: 2px dashed var(--pink-light);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      margin-top: 2.5rem;
+      position: relative;
+    }
+
+    .my-note::before {
+      content: '📝 My Notes';
+      position: absolute;
+      top: -0.7rem;
+      left: 1rem;
+      background: var(--pink);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+    }
+
+    .my-note p { font-size: 0.88rem; color: var(--text); line-height: 1.8; font-style: italic; }
+    .my-note p + p { margin-top: 0.6rem; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">suprakshya<span>.dev</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="01-fullstack.html">Full Stack</a></li>
+      <li><a href="02-html.html">HTML</a></li>
+      <li><a href="03-css.html">CSS</a></li>
+      <li><a href="04-bootstrap.html" class="active">Bootstrap</a></li>
+      <li><a href="05-javascript.html">JavaScript</a></li>
+    </ul>
+  </nav>
+
+  <main class="page">
+
+    <header class="page-header">
+      <h1 class="page-title">The <em>Bootstrap</em><br/>Framework</h1>
+      <p class="page-intro">
+        Bootstrap is a CSS framework basically a big collection of pre-written CSS classes that you just add to your HTML. Instead of spending hours writing your own grid system and button styles from scratch, you use Bootstrap's classes and get professional-looking results fast. It was the first framework I ever used and it felt like a cheat code 😂
+      </p>
+    </header>
+
+    <!-- Navbar example -->
+    <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;margin-bottom:1.2rem;" class="f2">
+      Bootstrap Navbar 🧭
+    </h2>
+
+    <div class="grid-2 f2">
+      <div class="code-block">
+        <div class="code-header">
+          <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+          <span class="code-filename">navbar.html</span>
+        </div>
+        <pre><span class="cm">&lt;!-- Bootstrap navbar --&gt;</span>
+<span class="tag">&lt;nav</span> <span class="attr">class</span>=<span class="val">"navbar
+  navbar-expand-lg
+  navbar-dark
+  bg-dark"</span><span class="tag">&gt;</span>
+
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"container"</span><span class="tag">&gt;</span>
+
+    <span class="tag">&lt;a</span> <span class="attr">class</span>=<span class="val">"navbar-brand"</span>
+       <span class="attr">href</span>=<span class="val">"#"</span><span class="tag">&gt;</span>
+      🌸 MySite
+    <span class="tag">&lt;/a&gt;</span>
+
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"navbar-nav ms-auto"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;a</span> <span class="attr">class</span>=<span class="val">"nav-link active"</span>
+         <span class="attr">href</span>=<span class="val">"#"</span><span class="tag">&gt;</span>Home<span class="tag">&lt;/a&gt;</span>
+      <span class="tag">&lt;a</span> <span class="attr">class</span>=<span class="val">"nav-link"</span>
+         <span class="attr">href</span>=<span class="val">"#"</span><span class="tag">&gt;</span>About<span class="tag">&lt;/a&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+
+  <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/nav&gt;</span></pre>
+      </div>
+
+      <div>
+        <div class="bs-preview">
+          <div class="bs-preview-bar">
+            <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+            &nbsp;Bootstrap Navbar Preview
+          </div>
+          <div>
+            <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+              <div class="container">
+                <a class="navbar-brand" href="#">🌸 MySite</a>
+                <div class="navbar-nav ms-auto">
+                  <a class="nav-link active" href="#">Home</a>
+                  <a class="nav-link" href="#">About</a>
+                  <a class="nav-link" href="#">Contact</a>
+                </div>
+              </div>
+            </nav>
+          </div>
+        </div>
+
+        <div class="explain" style="margin-top:1rem;">
+          <h4>Bootstrap classes explained</h4>
+          <ul>
+            <li><code>navbar-dark bg-dark</code> — pre-made dark background with light-coloured text, no CSS needed</li>
+            <li><code>navbar-expand-lg</code> — automatically collapses to a hamburger menu on small screens</li>
+            <li><code>ms-auto</code> — Bootstrap utility for margin-left: auto, which pushes the links to the right</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card grid example -->
+    <h2 style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.15rem;margin:3rem 0 1.2rem;" class="f3">
+      Responsive Card Grid 🃏
+    </h2>
+
+    <div class="f3">
+      <div class="code-block" style="margin-bottom:1.5rem;">
+        <div class="code-header">
+          <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+          <span class="code-filename">cards.html</span>
+        </div>
+        <pre><span class="cm">&lt;!-- Bootstrap 12-col grid --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"row g-3"</span><span class="tag">&gt;</span>
+
+  <span class="cm">&lt;!-- col-md-4 = 3 columns on
+       medium+ screens, stacks
+       to 1 column on mobile --&gt;</span>
+
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"col-md-4"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"card h-100"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"card-body"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;h5</span> <span class="attr">class</span>=<span class="val">"card-title"</span><span class="tag">&gt;</span>🌸 HTML<span class="tag">&lt;/h5&gt;</span>
+        <span class="tag">&lt;p</span> <span class="attr">class</span>=<span class="val">"card-text"</span><span class="tag">&gt;</span>
+          Page structure
+        <span class="tag">&lt;/p&gt;</span>
+        <span class="tag">&lt;a</span> <span class="attr">class</span>=<span class="val">"btn btn-primary"</span>
+           <span class="attr">href</span>=<span class="val">"#"</span><span class="tag">&gt;</span>Read More<span class="tag">&lt;/a&gt;</span>
+      <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+  <span class="cm">&lt;!-- repeat × 3 --&gt;</span>
+<span class="tag">&lt;/div&gt;</span></pre>
+      </div>
+
+      <!-- Full width live preview -->
+      <div class="bs-preview">
+        <div class="bs-preview-bar">
+          <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+          &nbsp;Bootstrap Card Grid Preview resize your browser to see it respond!
+        </div>
+        <div class="bs-inner">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="card h-100">
+                <div class="card-body d-flex flex-column">
+                  <div style="font-size:1.8rem;margin-bottom:0.5rem;">🌸</div>
+                  <h5 class="card-title fw-bold">HTML</h5>
+                  <p class="card-text text-muted" style="font-size:0.85rem;flex:1;">Page structure and semantic tags the skeleton of every webpage.</p>
+                  <a href="02-html.html" class="btn btn-primary mt-2" style="width:fit-content;">Read More →</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100">
+                <div class="card-body d-flex flex-column">
+                  <div style="font-size:1.8rem;margin-bottom:0.5rem;">🎨</div>
+                  <h5 class="card-title fw-bold">CSS</h5>
+                  <p class="card-text text-muted" style="font-size:0.85rem;flex:1;">Styling, Flexbox, Grid, animations and transitions.</p>
+                  <a href="03-css.html" class="btn btn-primary mt-2" style="width:fit-content;">Read More →</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100">
+                <div class="card-body d-flex flex-column">
+                  <div style="font-size:1.8rem;margin-bottom:0.5rem;">✨</div>
+                  <h5 class="card-title fw-bold">JavaScript</h5>
+                  <p class="card-text text-muted" style="font-size:0.85rem;flex:1;">Interactivity, DOM manipulation and dynamic content.</p>
+                  <a href="05-javascript.html" class="btn btn-primary mt-2" style="width:fit-content;">Read More →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 p-2" style="background:#fff3cd;border-radius:6px;font-size:0.78rem;color:#856404;">
+            💡 <strong>Try resizing your browser window!</strong> On screens wider than 768px the cards sit side by side. On mobile they automatically stack into a single column that's Bootstrap's responsive grid doing its job.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Breakpoints -->
+    <div class="card f4" style="margin-top:2rem;">
+      <h3 style="font-family:'Playfair Display',serif;font-weight:700;margin-bottom:0.4rem;">Bootstrap Grid Breakpoints 📐</h3>
+      <p style="font-size:0.82rem;color:var(--text-dim);margin-bottom:0.5rem;">
+        The grid has <strong>12 columns</strong>. <code>col-md-4</code> means "take 4 out of 12 columns on medium screens and up." On smaller screens they stack automatically.
+      </p>
+      <div class="bp-row">
+        <div class="bp-tag"><span class="bp-name">xs</span><span class="bp-val">&lt;576px</span></div>
+        <div class="bp-tag"><span class="bp-name">sm</span><span class="bp-val">≥576px</span></div>
+        <div class="bp-tag"><span class="bp-name">md</span><span class="bp-val">≥768px</span></div>
+        <div class="bp-tag"><span class="bp-name">lg</span><span class="bp-val">≥992px</span></div>
+        <div class="bp-tag"><span class="bp-name">xl</span><span class="bp-val">≥1200px</span></div>
+        <div class="bp-tag"><span class="bp-name">xxl</span><span class="bp-val">≥1400px</span></div>
+      </div>
+    </div>
+
+    <!-- Bootstrap vs CSS comparison -->
+    <div class="card f4" style="margin-top:1.5rem;">
+      <h3 style="font-family:'Playfair Display',serif;font-weight:700;margin-bottom:0.3rem;">Bootstrap vs Writing Your Own CSS</h3>
+      <p style="font-size:0.82rem;color:var(--text-dim);margin-bottom:0.8rem;">When to use a framework vs going from scratch.</p>
+      <table class="compare-table">
+        <thead><tr><th>Feature</th><th>Bootstrap</th><th>Plain CSS</th></tr></thead>
+        <tbody>
+          <tr><td>Responsive layouts</td><td><span class="yes">✓ Built in</span></td><td>You write it yourself</td></tr>
+          <tr><td>Development speed</td><td><span class="yes">✓ Much faster</span></td><td>Slower from scratch</td></tr>
+          <tr><td>Unique custom design</td><td>Can look generic</td><td><span class="yes">✓ Full creative control</span></td></tr>
+          <tr><td>Browser compatibility</td><td><span class="yes">✓ Handled for you</span></td><td>You test yourself</td></tr>
+          <tr><td>Learning CSS properly</td><td>Hides complexity</td><td><span class="yes">✓ Forces you to learn</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Bootstrap Buttons & Badges -->
+    <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;margin:3rem 0 1.2rem;" class="f4">
+      Example 3 — Bootstrap Buttons & Badges 🎛️
+    </h2>
+
+    <div class="grid-2 f4">
+      <div class="code-block">
+        <div class="code-header">
+          <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+          <span class="code-filename">buttons.html</span>
+        </div>
+        <pre><span class="cm">&lt;!-- Bootstrap button styles --&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="val">"btn btn-primary"</span><span class="tag">&gt;</span>
+  Primary
+<span class="tag">&lt;/button&gt;</span>
+
+<span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="val">"btn btn-outline-danger"</span><span class="tag">&gt;</span>
+  Danger
+<span class="tag">&lt;/button&gt;</span>
+
+<span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="val">"btn btn-success btn-sm"</span><span class="tag">&gt;</span>
+  Small Success
+<span class="tag">&lt;/button&gt;</span>
+
+<span class="cm">&lt;!-- Bootstrap badges --&gt;</span>
+<span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="val">"badge bg-primary"</span><span class="tag">&gt;</span>
+  New
+<span class="tag">&lt;/span&gt;</span>
+
+<span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="val">"badge bg-warning"</span><span class="tag">&gt;</span>
+  Pending
+<span class="tag">&lt;/span&gt;</span></pre>
+      </div>
+
+      <div>
+        <div class="bs-preview">
+          <div class="bs-preview-bar">
+            <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+            &nbsp;Buttons & Badges Preview
+          </div>
+          <div class="bs-inner">
+            <p style="font-size:0.75rem;color:#9b7a8e;margin-bottom:0.8rem;font-family:sans-serif;">Button variants:</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.2rem;">
+              <button class="btn btn-primary btn-sm">Primary</button>
+              <button class="btn btn-secondary btn-sm">Secondary</button>
+              <button class="btn btn-success btn-sm">Success</button>
+              <button class="btn btn-danger btn-sm">Danger</button>
+              <button class="btn btn-outline-primary btn-sm">Outline</button>
+              <button class="btn btn-outline-danger btn-sm">Outline Danger</button>
+            </div>
+            <p style="font-size:0.75rem;color:#9b7a8e;margin-bottom:0.8rem;font-family:sans-serif;">Badges:</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+              <span class="badge bg-primary">New</span>
+              <span class="badge bg-success">Live</span>
+              <span class="badge bg-warning text-dark">Pending</span>
+              <span class="badge bg-danger">Error</span>
+              <span class="badge bg-secondary">Draft</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="explain" style="margin-top:1rem;">
+          <h4>How Bootstrap button classes work</h4>
+          <ul>
+            <li><code>btn</code> — base class, always needed first</li>
+            <li><code>btn-primary</code> — applies the primary colour (blue by default)</li>
+            <li><code>btn-outline-danger</code> — outline style in the danger colour (red)</li>
+            <li><code>btn-sm</code> / <code>btn-lg</code> — makes the button smaller or larger</li>
+            <li><code>badge</code> — small label, useful for notifications or status indicators</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap Utility Classes -->
+    <div class="card f4" style="margin-top:2rem;">
+      <h3 style="font-family:'Playfair Display',serif;font-weight:700;margin-bottom:0.4rem;">Bootstrap Utility Classes 🔧</h3>
+      <p style="font-size:0.85rem;color:var(--text-dim);margin-bottom:1rem;">One of Bootstrap's best features is utility classes single-purpose classes that do one thing, so you can style elements without writing any CSS at all.</p>
+      <table class="compare-table">
+        <thead><tr><th>Class</th><th>What it does</th><th>CSS equivalent</th></tr></thead>
+        <tbody>
+          <tr><td>mt-3</td><td>Adds top margin</td><td>margin-top: 1rem</td></tr>
+          <tr><td>p-4</td><td>Adds padding all round</td><td>padding: 1.5rem</td></tr>
+          <tr><td>text-center</td><td>Centres text</td><td>text-align: center</td></tr>
+          <tr><td>d-flex</td><td>Sets display to flex</td><td>display: flex</td></tr>
+          <tr><td>fw-bold</td><td>Makes text bold</td><td>font-weight: bold</td></tr>
+          <tr><td>rounded</td><td>Adds border radius</td><td>border-radius: 0.375rem</td></tr>
+          <tr><td>w-100</td><td>Full width</td><td>width: 100%</td></tr>
+          <tr><td>ms-auto</td><td>Pushes element to the right</td><td>margin-left: auto</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="my-note f4">
+      <p>
+        Bootstrap felt like magic the first time I used it. I wrote <code>class="col-md-4"</code> three times and suddenly had a three-column grid that worked on mobile too! No custom CSS at all.
+      </p>
+      <p>
+        But I also understand now why some developers don't like it all Bootstrap sites can end up looking the same. For a real project I'd probably use Bootstrap to get started quickly, then customise the styles on top. That's kind of what I've done with this portfolio actually I used Bootstrap for the card grid demo but wrote my own CSS for the overall design 😊
+      </p>
+    </div>
+
+
+  </main>
+
+  <footer>Made with 🩷 by Suprakshya &nbsp;·&nbsp; <span>Full Stack Development</span></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JavaScript — Suprakshya's ePortfolio</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .demo-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+    }
+
+    .demo-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 0.3rem;
+      color: var(--text);
+    }
+
+    .demo-box > p {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-bottom: 1.2rem;
+      line-height: 1.55;
+    }
+
+    /* ── MOOD TRACKER ── */
+    .mood-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .mood-btn {
+      flex: 1;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 0.6rem 0.3rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    .mood-btn span {
+      display: block;
+      font-size: 0.6rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      color: var(--text-dim);
+      margin-top: 0.3rem;
+    }
+
+    .mood-btn:hover { border-color: var(--pink-light); transform: scale(1.05); }
+    .mood-btn.selected { border-color: var(--pink); background: var(--soft); }
+
+    .mood-result {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      text-align: center;
+      min-height: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-style: italic;
+      transition: all 0.3s;
+    }
+
+    .mood-log {
+      margin-top: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      max-height: 100px;
+      overflow-y: auto;
+    }
+
+    .mood-log-item {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      font-family: 'Fira Code', monospace;
+      padding: 0.2rem 0.5rem;
+      background: var(--bg);
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    /* ── COUNTDOWN TIMER ── */
+    .timer-display {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 3rem;
+      text-align: center;
+      color: var(--pink);
+      letter-spacing: 0.05em;
+      margin: 0.6rem 0;
+      transition: color 0.3s;
+    }
+
+    .timer-display.urgent { color: #e05577; animation: pulse-urgent 0.5s ease infinite; }
+
+    @keyframes pulse-urgent {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.05); }
+    }
+
+    .timer-label {
+      text-align: center;
+      font-size: 0.72rem;
+      font-family: 'Fira Code', monospace;
+      color: var(--text-dim);
+      margin-bottom: 0.8rem;
+    }
+
+    .timer-input-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .timer-input {
+      width: 60px;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.5rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.9rem;
+      color: var(--text);
+      text-align: center;
+      outline: none;
+    }
+
+    .timer-input:focus { border-color: var(--pink-light); }
+    .timer-sep { font-size: 1rem; color: var(--pink); font-weight: 700; }
+
+    .timer-btns { display: flex; gap: 0.5rem; justify-content: center; }
+
+    .t-btn {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 0.4rem 1rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .t-btn:hover { border-color: var(--pink); color: var(--pink-dark); background: var(--soft); }
+    .t-btn.start { background: var(--pink); border-color: var(--pink); color: #fff; }
+    .t-btn.start:hover { opacity: 0.85; }
+
+    .timer-done {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--pink-dark);
+      font-weight: 700;
+      min-height: 1.2em;
+      margin-top: 0.5rem;
+    }
+
+    /* ── QUIZ ── */
+    .quiz-question {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 0.8rem;
+      color: var(--text);
+      min-height: 2.5rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.9rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .quiz-opt:hover:not(:disabled) { border-color: var(--pink-light); background: var(--soft); }
+    .quiz-opt.correct { border-color: #86efac; background: #f0fdf4; color: #166534; }
+    .quiz-opt.wrong   { border-color: #fca5a5; background: #fff5f5; color: #991b1b; }
+    .quiz-opt:disabled { cursor: default; }
+
+    .quiz-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .quiz-score {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.75rem;
+      color: var(--pink-dark);
+      font-weight: 700;
+    }
+
+    .quiz-next {
+      background: var(--pink);
+      color: #fff;
+      border: none;
+      padding: 0.45rem 1.1rem;
+      border-radius: 20px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      display: none;
+    }
+
+    .quiz-next:hover { opacity: 0.85; }
+    .quiz-feedback {
+      font-size: 0.75rem;
+      font-family: 'Fira Code', monospace;
+      min-height: 1em;
+      color: var(--text-dim);
+    }
+
+    .my-note {
+      background: linear-gradient(135deg, #fff0f7, #ffe8f5);
+      border: 2px dashed var(--pink-light);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      margin-top: 2.5rem;
+      position: relative;
+    }
+
+    .my-note::before {
+      content: '📝 My Notes';
+      position: absolute;
+      top: -0.7rem;
+      left: 1rem;
+      background: var(--pink);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+    }
+
+    .my-note p { font-size: 0.88rem; color: var(--text); line-height: 1.8; font-style: italic; }
+    .my-note p + p { margin-top: 0.6rem; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">suprakshya<span>.dev</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="01-fullstack.html">Full Stack</a></li>
+      <li><a href="02-html.html">HTML</a></li>
+      <li><a href="03-css.html">CSS</a></li>
+      <li><a href="04-bootstrap.html">Bootstrap</a></li>
+      <li><a href="05-javascript.html" class="active">JavaScript</a></li>
+    </ul>
+  </nav>
+
+  <main class="page">
+
+    <header class="page-header">
+      <h1 class="page-title"><em>JavaScript</em><br/>Making It Interactive</h1>
+      <p class="page-intro">
+        JavaScript was the part I was most nervous about, I thought it was going to be really hard. And yeah, it took a while to click, but once I understood <strong>events</strong> and the <strong>DOM</strong> it started making sense. Everything below is a real working demo I built try them out! 🌸
+      </p>
+    </header>
+
+    <!-- Row 1 -->
+    <div class="grid-2 f2" style="margin-bottom:1.5rem;">
+
+      <!-- MOOD TRACKER -->
+      <div>
+        <div class="demo-box">
+          <h3>1 — Mood Tracker 🎈</h3>
+          <p>Shows: <code>objects</code>, storing data in an <code>array</code>, and updating the DOM based on user selection.</p>
+          <div class="mood-grid">
+            <button class="mood-btn" onclick="selectMood('😄','Amazing')">😄<span>Amazing</span></button>
+            <button class="mood-btn" onclick="selectMood('🙂','Good')">🙂<span>Good</span></button>
+            <button class="mood-btn" onclick="selectMood('😐','Okay')">😐<span>Okay</span></button>
+            <button class="mood-btn" onclick="selectMood('😔','Sad')">😔<span>Sad</span></button>
+            <button class="mood-btn" onclick="selectMood('😤','Stressed')">😤<span>Stressed</span></button>
+          </div>
+          <div class="mood-result" id="mood-result">Click a mood to log how you're feeling 🌸</div>
+          <div class="mood-log" id="mood-log"></div>
+        </div>
+        <div class="code-block" style="margin-top:1rem;">
+          <div class="code-header">
+            <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+            <span class="code-filename">mood.js</span>
+          </div>
+          <pre><span class="cm">// store mood history</span>
+<span class="kw">const</span> moodLog = [];
+
+<span class="kw">function</span> <span class="fn">selectMood</span>(emoji, label) {
+  <span class="cm">// save to array as object</span>
+  moodLog.<span class="fn">push</span>({
+    emoji, label,
+    time: <span class="kw">new</span> Date().<span class="fn">toLocaleTimeString</span>()
+  });
+
+  <span class="cm">// update the display</span>
+  result.<span class="attr">textContent</span> =
+    <span class="val">`Feeling </span>${emoji} <span class="val">${label}!`</span>;
+
+  <span class="cm">// re-render the log</span>
+  <span class="fn">renderLog</span>();
+}</pre>
+        </div>
+      </div>
+
+      <!-- MINI QUIZ -->
+      <div>
+        <div class="demo-box">
+          <h3>2 — Mini Quiz 🧠</h3>
+          <p>Shows: arrays of <code>objects</code>, <code>if/else</code> logic, score tracking, and dynamically updating question content.</p>
+          <div class="quiz-question" id="quiz-q">Loading question...</div>
+          <div class="quiz-options" id="quiz-opts"></div>
+          <div class="quiz-footer">
+            <span class="quiz-score" id="quiz-score">Score: 0 / 0</span>
+            <span class="quiz-feedback" id="quiz-fb"></span>
+            <button class="quiz-next" id="quiz-next" onclick="nextQuestion()">Next →</button>
+          </div>
+        </div>
+        <div class="code-block" style="margin-top:1rem;">
+          <div class="code-header">
+            <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+            <span class="code-filename">quiz.js</span>
+          </div>
+          <pre><span class="cm">// questions as array of objects</span>
+<span class="kw">const</span> questions = [
+  {
+    q: <span class="val">"What does HTML stand for?"</span>,
+    opts: [<span class="val">"HyperText..."</span>, ...],
+    answer: <span class="val">0</span>
+  }, ...
+];
+
+<span class="kw">function</span> <span class="fn">checkAnswer</span>(i) {
+  <span class="kw">if</span> (i === current.<span class="attr">answer</span>) {
+    score++;  <span class="cm">// correct!</span>
+  }
+  <span class="fn">showNext</span>();
+}</pre>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Row 2 — Countdown Timer (full width) -->
+    <div class="grid-2 f4" style="margin-top:1.5rem;">
+
+      <!-- COUNTDOWN TIMER -->
+      <div>
+        <div class="demo-box">
+          <h3>3 — Countdown Timer ⏰</h3>
+          <p>Shows: <code>setInterval</code>, <code>clearInterval</code>, updating the DOM every second, and conditional logic to stop the timer at zero.</p>
+          <div class="timer-label">Set your time (mm : ss)</div>
+          <div class="timer-input-row">
+            <input class="timer-input" type="number" id="t-min" value="00" min="0" max="59"/>
+            <span class="timer-sep">:</span>
+            <input class="timer-input" type="number" id="t-sec" value="10" min="0" max="59"/>
+          </div>
+          <div class="timer-display" id="timer-display">00:10</div>
+          <div class="timer-btns">
+            <button class="t-btn start" id="t-start" onclick="startTimer()">Start ▶</button>
+            <button class="t-btn" id="t-pause" onclick="pauseTimer()">Pause ⏸</button>
+            <button class="t-btn" onclick="resetTimer()">Reset 🔄</button>
+          </div>
+          <div class="timer-done" id="timer-done"></div>
+        </div>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+          <span class="code-filename">timer.js</span>
+        </div>
+        <pre><span class="cm">// setInterval runs a function
+// every X milliseconds</span>
+<span class="kw">let</span> interval = <span class="val">null</span>;
+<span class="kw">let</span> remaining = <span class="val">10</span>; <span class="cm">// seconds</span>
+
+<span class="kw">function</span> <span class="fn">startTimer</span>() {
+  interval = <span class="fn">setInterval</span>(() => {
+    remaining--;
+    <span class="fn">updateDisplay</span>();
+
+    <span class="cm">// stop when it hits 0</span>
+    <span class="kw">if</span> (remaining <= <span class="val">0</span>) {
+      <span class="fn">clearInterval</span>(interval);
+      display.<span class="attr">textContent</span> = <span class="val">'⏰ Done!'</span>;
+    }
+  }, <span class="val">1000</span>); <span class="cm">// every 1 second</span>
+}
+
+<span class="kw">function</span> <span class="fn">updateDisplay</span>() {
+  <span class="kw">const</span> m = Math.<span class="fn">floor</span>(remaining / <span class="val">60</span>);
+  <span class="kw">const</span> s = remaining % <span class="val">60</span>;
+  display.<span class="attr">textContent</span> =
+    <span class="val">`</span>${m.<span class="fn">toString</span>().<span class="fn">padStart</span>(<span class="val">2</span>,<span class="val">'0'</span>)}<span class="val">:</span>
+     ${s.<span class="fn">toString</span>().<span class="fn">padStart</span>(<span class="val">2</span>,<span class="val">'0'</span>)}<span class="val">`</span>;
+}</pre>
+      </div>
+
+    </div>
+      <h4>JavaScript concepts I've learned 🌸</h4>
+      <ul>
+        <li><strong style="color:var(--text)">Variables (let / const)</strong> — <code>let</code> for values that change (like remaining seconds), <code>const</code> for things that stay fixed (like an element reference)</li>
+        <li><strong style="color:var(--text)">addEventListener</strong> — attaches a function to an element that fires when the event happens (e.g. 'click')</li>
+        <li><strong style="color:var(--text)">Arrays & Objects</strong> — arrays store lists of things; objects store related data together (like a mood entry with an emoji, label, and time)</li>
+        <li><strong style="color:var(--text)">if / else</strong> — lets the program make decisions, like checking if the quiz answer is correct or if the timer has hit zero</li>
+        <li><strong style="color:var(--text)">setInterval & clearInterval</strong> — <code>setInterval</code> runs a function repeatedly every X milliseconds; <code>clearInterval</code> stops it running</li>
+        <li><strong style="color:var(--text)">DOM Manipulation</strong> — <code>getElementById()</code> finds an element; <code>textContent</code> and <code>innerHTML</code> update what's displayed on screen</li>
+      </ul>
+    </div>
+
+    <!-- What is the DOM -->
+    <div class="card f4" style="margin-top:2rem;">
+      <h3 style="font-family:'Playfair Display',serif;font-weight:700;margin-bottom:0.5rem;">What is the DOM? 🌳</h3>
+      <p style="font-size:0.85rem;color:var(--text-dim);line-height:1.8;margin-bottom:1rem;">
+        The <strong style="color:var(--text)">DOM (Document Object Model)</strong> is how the browser represents an HTML page as a tree of objects that JavaScript can read and change. When a page loads, the browser turns your HTML into a live structure — and JavaScript can reach into it at any time to add, remove, or modify elements without reloading the page.
+      </p>
+      <div class="grid-2">
+        <div class="code-block">
+          <div class="code-header">
+            <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+            <span class="code-filename">dom-example.js</span>
+          </div>
+          <pre><span class="cm">// Find an element by its id</span>
+<span class="kw">const</span> title =
+  document.<span class="fn">getElementById</span>(<span class="val">'title'</span>);
+
+<span class="cm">// Change its text</span>
+title.<span class="attr">textContent</span> = <span class="val">'Hello! 🌸'</span>;
+
+<span class="cm">// Change its colour via style</span>
+title.<span class="attr">style</span>.<span class="attr">color</span> = <span class="val">'#ff6eb4'</span>;
+
+<span class="cm">// Toggle a CSS class</span>
+title.<span class="attr">classList</span>.<span class="fn">add</span>(<span class="val">'highlight'</span>);
+
+<span class="cm">// Create a new element</span>
+<span class="kw">const</span> p =
+  document.<span class="fn">createElement</span>(<span class="val">'p'</span>);
+p.<span class="attr">textContent</span> = <span class="val">'Added by JS!'</span>;
+document.<span class="attr">body</span>.<span class="fn">appendChild</span>(p);</pre>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.6rem;justify-content:center;">
+          <div style="background:var(--pink-pale);border:2px solid var(--border);border-radius:8px;padding:0.8rem;">
+            <strong style="color:var(--pink-dark);font-size:0.8rem;">🌳 DOM Tree</strong>
+            <div style="font-family:'Fira Code',monospace;font-size:0.7rem;color:var(--text-dim);margin-top:0.6rem;line-height:2.1;">
+              document<br/>
+              &nbsp;└── &lt;html&gt;<br/>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── &lt;head&gt;<br/>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── &lt;body&gt;<br/>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── &lt;nav&gt;<br/>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── &lt;main&gt;<br/>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── &lt;h1 id="title"&gt;<br/>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── &lt;footer&gt;
+            </div>
+          </div>
+          <div style="background:var(--pink-pale);border:2px solid var(--border);border-radius:8px;padding:0.8rem;font-size:0.78rem;color:var(--text-dim);line-height:1.7;">
+            JS uses <code>document</code> as the entry point to navigate this tree and find any element like a family tree starting from the root
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How all 3 connect -->
+    <div class="card f4" style="margin-top:1.5rem;">
+      <h3 style="font-family:'Playfair Display',serif;font-weight:700;margin-bottom:0.5rem;">How HTML, CSS & JS Work Together 🔗</h3>
+      <p style="font-size:0.85rem;color:var(--text-dim);margin-bottom:1rem;">Each language has its own job, but they all connect. Here's how:</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
+        <div style="background:var(--pink-pale);border:2px solid var(--border);border-radius:10px;padding:1rem;text-align:center;">
+          <div style="font-size:1.3rem;margin-bottom:0.4rem;">📄</div>
+          <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:0.85rem;margin-bottom:0.4rem;">HTML</div>
+          <div style="font-size:0.75rem;color:var(--text-dim);line-height:1.6;">Creates elements and gives them <code>id</code> and <code>class</code> names so JS and CSS can find and style them</div>
+        </div>
+        <div style="background:var(--pink-pale);border:2px solid var(--border);border-radius:10px;padding:1rem;text-align:center;">
+          <div style="font-size:1.3rem;margin-bottom:0.4rem;">🎨</div>
+          <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:0.85rem;margin-bottom:0.4rem;">CSS</div>
+          <div style="font-size:0.75rem;color:var(--text-dim);line-height:1.6;">Styles elements using class names. JS can add or remove classes to switch styles like turning an input red on error</div>
+        </div>
+        <div style="background:var(--pink-pale);border:2px solid var(--border);border-radius:10px;padding:1rem;text-align:center;">
+          <div style="font-size:1.3rem;margin-bottom:0.4rem;">✨</div>
+          <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:0.85rem;margin-bottom:0.4rem;">JavaScript</div>
+          <div style="font-size:0.75rem;color:var(--text-dim);line-height:1.6;">Finds elements by <code>id</code>, listens for user events, and updates the page content or styles dynamically</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="my-note f4">
+      <p>
+        JavaScript is the one that made everything feel real. HTML gives you the structure and CSS makes it look nice, but JavaScript is what makes a website actually feel alive. The mood tracker was my favourite to build, I liked the idea of it being something someone might actually use every day.
+      </p>
+      <p>
+        The countdown timer taught me about <code>setInterval</code> — I didn't realise JavaScript could run code automatically every second without the user doing anything. You have to remember to call <code>clearInterval</code> when it's done though, otherwise it just keeps going past zero! The quiz taught me arrays of objects and it was confusing at first but I'm really pleased with how all three turned out 🌸
+      </p>
+    </div>
+
+
+  </main>
+
+  <footer>Made with 🩷 by Suprakshya &nbsp;·&nbsp; <span>Full Stack Development</span></footer>
+
+  <script>
+    // ── MOOD TRACKER ─────────────────────────
+    const moodLog = [];
+    const moodResult = document.getElementById('mood-result');
+    const moodLogEl  = document.getElementById('mood-log');
+
+    const moodMessages = {
+      'Amazing': 'You\'re doing amazing today! Keep that energy 🌟',
+      'Good':    'Glad things are going well 🌸',
+      'Okay':    'Okay days are totally valid — you\'re doing fine 💕',
+      'Sad':     'Sorry to hear that 💗 Hope tomorrow is better',
+      'Stressed':'Take a deep breath — you\'ve got this 🌷'
+    };
+
+    function selectMood(emoji, label) {
+      // deselect all buttons
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+      // select clicked one
+      event.currentTarget.classList.add('selected');
+
+      // push object into array
+      const entry = { emoji, label, time: new Date().toLocaleTimeString() };
+      moodLog.push(entry);
+
+      // update result message
+      moodResult.textContent = `${emoji} ${moodMessages[label]}`;
+      moodResult.style.color = 'var(--pink-dark)';
+      moodResult.style.fontStyle = 'normal';
+
+      // render log
+      moodLogEl.innerHTML = '';
+      moodLog.slice().reverse().forEach(e => {
+        const div = document.createElement('div');
+        div.className = 'mood-log-item';
+        div.textContent = `${e.time} — ${e.emoji} ${e.label}`;
+        moodLogEl.appendChild(div);
+      });
+    }
+
+    // ── MINI QUIZ ────────────────────────────
+    const questions = [
+      { q: 'What does HTML stand for?',
+        opts: ['HyperText Markup Language', 'High Tech Modern Language', 'HyperText Making Links', 'Home Tool Markup Language'],
+        answer: 0 },
+      { q: 'Which CSS property changes the text colour?',
+        opts: ['font-color', 'text-color', 'color', 'foreground'],
+        answer: 2 },
+      { q: 'What does CSS stand for?',
+        opts: ['Creative Style Sheets', 'Cascading Style Sheets', 'Computer Style Syntax', 'Coloured Style Sheets'],
+        answer: 1 },
+      { q: 'Which JavaScript method finds an element by its ID?',
+        opts: ['querySelector()', 'getElement()', 'getElementById()', 'findById()'],
+        answer: 2 },
+      { q: 'What does the Bootstrap class "col-md-6" do?',
+        opts: ['Makes the element 6px wide', 'Takes up 6 of 12 columns on medium screens', 'Sets font size to 6', 'Adds 6px padding'],
+        answer: 1 },
+    ];
+
+    let qIndex = 0, score = 0;
+
+    function loadQuestion() {
+      const q = questions[qIndex];
+      document.getElementById('quiz-q').textContent = `Q${qIndex+1}. ${q.q}`;
+      document.getElementById('quiz-fb').textContent = '';
+      document.getElementById('quiz-next').style.display = 'none';
+
+      const optsEl = document.getElementById('quiz-opts');
+      optsEl.innerHTML = '';
+      q.opts.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(i);
+        optsEl.appendChild(btn);
+      });
+      updateScore();
+    }
+
+    function checkAnswer(i) {
+      const q = questions[qIndex];
+      const btns = document.querySelectorAll('.quiz-opt');
+      btns.forEach(b => b.disabled = true);
+      btns[q.answer].classList.add('correct');
+
+      const fb = document.getElementById('quiz-fb');
+      if (i === q.answer) {
+        score++;
+        fb.textContent = '✓ Correct! 🌸';
+        fb.style.color = '#166534';
+      } else {
+        btns[i].classList.add('wrong');
+        fb.textContent = '✕ Not quite!';
+        fb.style.color = '#991b1b';
+      }
+
+      updateScore();
+      const nextBtn = document.getElementById('quiz-next');
+      nextBtn.style.display = 'block';
+      nextBtn.textContent = qIndex < questions.length - 1 ? 'Next →' : 'Restart 🔄';
+    }
+
+    function nextQuestion() {
+      if (qIndex < questions.length - 1) {
+        qIndex++;
+        loadQuestion();
+      } else {
+        qIndex = 0; score = 0;
+        loadQuestion();
+      }
+    }
+
+    function updateScore() {
+      document.getElementById('quiz-score').textContent = `Score: ${score} / ${questions.length}`;
+    }
+
+    loadQuestion();
+
+    // ── COUNTDOWN TIMER ──────────────────────
+    let timerInterval = null;
+    let remaining = 10;
+    let running = false;
+
+    const timerDisplay = document.getElementById('timer-display');
+    const timerDone    = document.getElementById('timer-done');
+
+    function getInputSeconds() {
+      const m = parseInt(document.getElementById('t-min').value) || 0;
+      const s = parseInt(document.getElementById('t-sec').value) || 0;
+      return (m * 60) + s;
+    }
+
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60).toString().padStart(2, '0');
+      const s = (secs % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function startTimer() {
+      if (running) return;
+      if (remaining <= 0) remaining = getInputSeconds();
+      if (remaining <= 0) return;
+      running = true;
+      timerDone.textContent = '';
+      timerDisplay.classList.remove('urgent');
+      timerInterval = setInterval(() => {
+        remaining--;
+        timerDisplay.textContent = formatTime(remaining);
+        if (remaining <= 5 && remaining > 0) {
+          timerDisplay.classList.add('urgent');
+        }
+        if (remaining <= 0) {
+          clearInterval(timerInterval);
+          running = false;
+          timerDisplay.textContent = '00:00';
+          timerDisplay.classList.remove('urgent');
+          timerDone.textContent = "⏰ Time's up! 🌸";
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      if (running) { clearInterval(timerInterval); running = false; }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      running = false;
+      remaining = getInputSeconds();
+      timerDisplay.textContent = formatTime(remaining);
+      timerDisplay.classList.remove('urgent');
+      timerDone.textContent = '';
+    }
+
+    document.getElementById('t-min').addEventListener('input', () => {
+      if (!running) { remaining = getInputSeconds(); timerDisplay.textContent = formatTime(remaining); }
+    });
+    document.getElementById('t-sec').addEventListener('input', () => {
+      if (!running) { remaining = getInputSeconds(); timerDisplay.textContent = formatTime(remaining); }
+    });
+  </script>
+</body>
+</html>

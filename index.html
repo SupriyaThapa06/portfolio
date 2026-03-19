@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Suprakshya's ePortfolio — CET138</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── GLOBAL ANIMATION KEYFRAMES ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-60px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(60px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-18px); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50%       { opacity: 0.6; transform: scale(1.15); }
+    }
+    @keyframes pulseRing {
+      0%   { box-shadow: 0 0 0 0 rgba(181,68,110,0.4); }
+      70%  { box-shadow: 0 0 0 18px rgba(181,68,110,0); }
+      100% { box-shadow: 0 0 0 0 rgba(181,68,110,0); }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes rotateIn {
+      from { opacity: 0; transform: rotate(-10deg) scale(0.8); }
+      to   { opacity: 1; transform: rotate(0deg) scale(1); }
+    }
+    @keyframes borderGlow {
+      0%, 100% { border-color: var(--border); }
+      50%       { border-color: var(--pink); }
+    }
+    @keyframes countUp {
+      from { opacity: 0; transform: scale(0.5); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* ── HERO SECTION ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 3rem 4rem;
+      overflow: hidden;
+    }
+
+    .blob1 {
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(181,68,110,0.12) 0%, transparent 70%);
+      top: -80px; left: -120px;
+      pointer-events: none;
+      animation: float 8s ease-in-out infinite;
+    }
+    .blob2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(212,120,154,0.12) 0%, transparent 70%);
+      bottom: 0; right: -80px;
+      pointer-events: none;
+      animation: float 6s 2s ease-in-out infinite;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+    }
+
+    /* ── PROFILE PHOTO ── */
+    .hero-photo-wrap {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      animation: rotateIn 0.8s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+
+    .photo-ring {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      animation: pulseRing 2.5s ease-out infinite;
+    }
+
+    .hero-photo {
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 4px solid var(--pink);
+      box-shadow: 0 12px 40px rgba(181,68,110,0.3);
+      display: block;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      position: absolute;
+      top: 5px;
+      left: 5px;
+    }
+    .hero-photo:hover {
+      transform: scale(1.04) rotate(2deg);
+      box-shadow: 0 20px 60px rgba(181,68,110,0.4);
+    }
+
+    .hero-photo-label {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      font-style: italic;
+      text-align: center;
+      animation: fadeIn 0.6s 0.8s ease both;
+    }
+
+    /* decorative circle behind photo */
+    .photo-ring::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 2px dashed rgba(181,68,110,0.3);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    /* ── HERO TEXT ── */
+    .hero-text { flex: 1; }
+    .hero-text h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      animation: slideInRight 0.7s 0.2s ease both;
+      margin-bottom: 0.5rem;
+    }
+    .hero-text h1 .name {
+      color: var(--pink);
+      font-style: italic;
+      background: linear-gradient(90deg, #b5446e, #e08aaa, #b5446e);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3s linear infinite;
+    }
+    .hero-sub {
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      animation: fadeUp 0.5s 0.35s ease both;
+      margin-bottom: 1.2rem;
+      border-left: 3px solid var(--pink-light);
+      padding-left: 0.8rem;
+    }
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-dim);
+      line-height: 1.85;
+      font-weight: 300;
+      animation: fadeUp 0.5s 0.45s ease both;
+      margin-bottom: 0.6rem;
+    }
+    .hero-note {
+      font-size: 0.85rem;
+      color: var(--pink-light);
+      font-style: italic;
+      animation: fadeUp 0.5s 0.55s ease both;
+      margin-bottom: 1.8rem;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.5s 0.65s ease both;
+    }
+
+    /* ── SPARKLES ── */
+    .sparkle {
+      position: absolute;
+      font-size: 1rem;
+      animation: twinkle 3s ease-in-out infinite;
+      pointer-events: none;
+      color: var(--pink-light);
+      opacity: 0.4;
+    }
+
+    /* ── SECTION CARDS GRID ── */
+    .sections-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 4rem 2rem 5rem;
+    }
+    .sections-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.6rem;
+      margin-bottom: 0.4rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .sections-title em { color: var(--pink); font-style: italic; }
+    .sections-sub {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      margin-bottom: 2rem;
+      animation: fadeIn 0.6s 0.2s ease both;
+    }
+    .sec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.1rem;
+    }
+
+    /* staggered card entrance */
+    .sec-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards;
+    }
+    .sec-card:nth-child(1) { animation-delay: 0.1s; }
+    .sec-card:nth-child(2) { animation-delay: 0.2s; }
+    .sec-card:nth-child(3) { animation-delay: 0.3s; }
+    .sec-card:nth-child(4) { animation-delay: 0.4s; }
+    .sec-card:nth-child(5) { animation-delay: 0.5s; }
+
+    .sec-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--pink);
+      transform: scaleX(0);
+      transition: transform 0.35s ease;
+      transform-origin: left;
+    }
+    .sec-card:hover {
+      box-shadow: 0 12px 36px rgba(255,110,180,0.2);
+      transform: translateY(-8px) scale(1.02);
+      border-color: var(--pink-light);
+    }
+    .sec-card:hover::after { transform: scaleX(1); }
+
+    .sec-icon {
+      font-size: 1.6rem;
+      transition: transform 0.3s ease;
+    }
+    .sec-card:hover .sec-icon { transform: scale(1.3) rotate(8deg); }
+
+    .sec-num  { font-size: 0.68rem; color: var(--pink-light); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+    .sec-card h3 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1rem; }
+    .sec-card p  { font-size: 0.8rem; color: var(--text-dim); line-height: 1.5; }
+    .sec-arrow {
+      margin-top: auto;
+      font-size: 0.78rem;
+      color: var(--pink);
+      font-weight: 700;
+      transition: transform 0.3s ease;
+    }
+    .sec-card:hover .sec-arrow { transform: translateX(6px); }
+
+    /* ── ASSIGNMENT BOX ── */
+    .assignment-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .assignment-box {
+      background: linear-gradient(135deg, #7d2348 0%, #b5446e 100%);
+      border-radius: 16px;
+      padding: 2rem;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      animation: slideInLeft 0.7s 0.3s ease forwards;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .assignment-box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(125,35,72,0.35);
+    }
+
+    .learnings-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      animation: slideInRight 0.7s 0.4s ease forwards;
+    }
+
+    .pill-item {
+      background: rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 0.6rem 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.8rem;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .pill-item:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateX(4px);
+    }
+
+    .learning-item {
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+      transition: transform 0.2s ease;
+    }
+    .learning-item:hover { transform: translateX(4px); }
+    .learning-icon {
+      width: 32px; height: 32px;
+      background: var(--soft);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+      transition: transform 0.3s ease;
+    }
+    .learning-item:hover .learning-icon { transform: rotate(10deg) scale(1.1); }
+
+    /* ── CONTACT SECTION ── */
+    .contact-wrap {
+      position: relative;
+      z-index: 1;
+      background: var(--soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .contact-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .contact-left { animation: slideInLeft 0.7s 0.2s ease both; }
+    .contact-right { display: flex; flex-direction: column; gap: 1rem; animation: slideInRight 0.7s 0.3s ease both; }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.1rem 1.4rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      font-family: 'DM Sans', sans-serif;
+    }
+    .contact-card:hover {
+      border-color: var(--pink);
+      box-shadow: 0 8px 24px rgba(181,68,110,0.15);
+      transform: translateY(-4px) scale(1.02);
+    }
+    .contact-icon-wrap {
+      width: 40px; height: 40px;
+      background: var(--soft);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+    .contact-card:hover .contact-icon-wrap { transform: scale(1.2) rotate(-5deg); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero-inner { flex-direction: column; text-align: center; gap: 2rem; }
+      .hero-sub { border-left: none; padding-left: 0; border-bottom: 2px solid var(--pink-light); padding-bottom: 0.4rem; display: inline-block; }
+      .hero-btns { justify-content: center; }
+      .photo-ring { width: 180px; height: 180px; }
+      .hero-photo { width: 170px; height: 170px; }
+      .sec-grid { grid-template-columns: 1fr; }
+      .sections-wrap { padding: 3rem 1.2rem 4rem; }
+      .assignment-grid { grid-template-columns: 1fr; }
+      .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">suprakshya<span>.dev</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="01-fullstack.html">Full Stack</a></li>
+      <li><a href="02-html.html">HTML</a></li>
+      <li><a href="03-css.html">CSS</a></li>
+      <li><a href="04-bootstrap.html">Bootstrap</a></li>
+      <li><a href="05-javascript.html">JavaScript</a></li>
+    </ul>
+  </nav>
+
+  <!-- ═══════════════════════════════════ HERO ═══════════════════════════════════ -->
+  <section class="hero">
+    <div class="blob1"></div>
+    <div class="blob2"></div>
+
+    <span class="sparkle" style="top:20%;left:6%;animation-delay:0s;">✦</span>
+    <span class="sparkle" style="top:30%;right:8%;animation-delay:1s;">✦</span>
+    <span class="sparkle" style="bottom:25%;left:10%;animation-delay:2s;">✦</span>
+    <span class="sparkle" style="top:60%;left:15%;animation-delay:1.5s;">✦</span>
+
+    <span style="position:absolute;top:22%;left:2%;font-size:1.4rem;opacity:0.25;animation:float 6s ease-in-out infinite;pointer-events:none;">🌸</span>
+    <span style="position:absolute;top:55%;left:3%;font-size:1rem;opacity:0.2;animation:float 8s 1s ease-in-out infinite;pointer-events:none;">🌸</span>
+    <span style="position:absolute;top:18%;right:2%;font-size:1.2rem;opacity:0.25;animation:float 7s 0.5s ease-in-out infinite;pointer-events:none;">🌸</span>
+    <span style="position:absolute;top:60%;right:3%;font-size:0.9rem;opacity:0.2;animation:float 9s 2s ease-in-out infinite;pointer-events:none;">🌸</span>
+    <span style="position:absolute;bottom:20%;left:5%;font-size:1.1rem;opacity:0.2;animation:float 7s 1.5s ease-in-out infinite;pointer-events:none;">✿</span>
+    <span style="position:absolute;bottom:15%;right:5%;font-size:1rem;opacity:0.2;animation:float 6s 0.8s ease-in-out infinite;pointer-events:none;">✿</span>
+
+    <div class="hero-inner">
+
+      <!-- LEFT: Profile Photo -->
+      <div class="hero-photo-wrap">
+        <div class="photo-ring">
+          <img
+            src="profile.jpg.jpeg"
+            alt="Suprakshya's profile photo"
+            class="hero-photo"
+          />
+        </div>
+        <span class="hero-photo-label">Suprakshya 🌸</span>
+      </div>
+
+      <!-- RIGHT: Text -->
+      <div class="hero-text">
+        <div style="font-size:1.5rem;margin-bottom:0.8rem;animation:fadeUp 0.4s ease both;letter-spacing:0.15rem;">💻 🌸 ✨</div>
+        <h1>Hi, I'm <span class="name">Suprakshya</span></h1>
+        <div class="hero-sub">Junior Full Stack Developer · CET138 Full Stack Development</div>
+        <p class="hero-desc">
+          I'm a junior full stack developer studying at ISMT College, University of Sunderland in Nepal. Welcome to my ePortfolio, where I'm showcasing everything I've learned this year about building websites, from HTML structure all the way through to JavaScript and Bootstrap. My favourite part so far has been Bootstrap — being able to build responsive layouts so quickly genuinely surprised me!
+        </p>
+        <p class="hero-note">Honestly didn't think I'd enjoy coding this much but here we are 🎀</p>
+        <div class="hero-btns">
+          <a href="01-fullstack.html" class="btn-pink">View My Work →</a>
+          <a href="05-javascript.html" class="btn-outline">See JS Demos</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ SECTION CARDS ═══════════════════════════════ -->
+  <div class="sections-wrap">
+    <h2 class="sections-title">My <em>Portfolio</em> Sections</h2>
+    <p class="sections-sub">Click any section to explore — each one has code examples, live demos, and my own notes 🌸</p>
+
+    <div class="sec-grid">
+      <a href="01-fullstack.html" class="sec-card">
+        <span class="sec-icon">🌐</span>
+        <h3>Full Stack Development</h3>
+        <p>What it means, how the frontend, backend and database all connect together.</p>
+        <span class="sec-arrow">Read more →</span>
+      </a>
+      <a href="02-html.html" class="sec-card">
+        <span class="sec-icon">📄</span>
+        <h3>HTML</h3>
+        <p>Semantic tags, page structure, forms — the skeleton of every webpage I make.</p>
+        <span class="sec-arrow">Read more →</span>
+      </a>
+      <a href="03-css.html" class="sec-card">
+        <span class="sec-icon">🎨</span>
+        <h3>CSS</h3>
+        <p>Styling, Flexbox, Grid, transitions and animations. My favourite part honestly!</p>
+        <span class="sec-arrow">Read more →</span>
+      </a>
+      <a href="04-bootstrap.html" class="sec-card">
+        <span class="sec-icon">⚡</span>
+        <h3>Bootstrap</h3>
+        <p>Using a CSS framework to build responsive layouts way faster than writing it all by hand.</p>
+        <span class="sec-arrow">Read more →</span>
+      </a>
+      <a href="05-javascript.html" class="sec-card">
+        <span class="sec-icon">✨</span>
+        <h3>JavaScript</h3>
+        <p>Making things actually interactive! Counters, forms, to-do lists — all working demos.</p>
+        <span class="sec-arrow">Read more →</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ ASSIGNMENT + LEARNINGS ═══════════════════════════ -->
+  <div style="position:relative;z-index:1;max-width:1020px;margin:0 auto;padding:4rem 2rem;">
+    <div class="assignment-grid">
+
+      <!-- LEFT: Assignment Brief -->
+      <div class="assignment-box">
+        <div style="position:absolute;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,0.05);top:-40px;right:-40px;"></div>
+        <div style="position:absolute;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.05);bottom:20px;left:-20px;"></div>
+
+        <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:0.6rem;">📋 Assignment Brief</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.6rem;line-height:1.2;margin-bottom:1rem;">Why I Built<br/><em>This Portfolio</em></h2>
+        <p style="font-size:0.85rem;line-height:1.8;color:rgba(255,255,255,0.85);margin-bottom:1.2rem;">
+          As part of CET138 at ISMT College, University of Sunderland, I was asked to build an ePortfolio as a <strong style="color:#fff;">first year assignment worth 30%</strong> of my module mark.
+        </p>
+        <p style="font-size:0.85rem;line-height:1.8;color:rgba(255,255,255,0.85);margin-bottom:1.5rem;">
+          The scenario is that I'm a <strong style="color:#fff;">junior full stack developer</strong> applying for jobs and companies want to see a portfolio of my skills. This is it! 🌸
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:0.6rem;">
+          <div class="pill-item"><span>🎓</span> CET138 — Full Stack Development</div>
+          <div class="pill-item"><span>🏫</span> ISMT College · University of Sunderland</div>
+          <div class="pill-item"><span>📊</span> Assignment 1 — ePortfolio (30%)</div>
+          <div class="pill-item"><span>💼</span> Scenario: Junior Full Stack Developer</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: What I Learned -->
+      <div class="learnings-box">
+        <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#7d2348,#b5446e,#d4789a);border-radius:16px 16px 0 0;"></div>
+
+        <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--pink);margin-bottom:0.6rem;">✨ What I've Learned</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.6rem;line-height:1.2;margin-bottom:1.2rem;color:var(--text);">My Key<br/><em style="color:var(--pink);">Takeaways</em></h2>
+
+        <div style="display:flex;flex-direction:column;gap:0.8rem;">
+          <div class="learning-item">
+            <div class="learning-icon">📄</div>
+            <div>
+              <div style="font-size:0.82rem;font-weight:600;color:var(--text);margin-bottom:0.15rem;">HTML is the foundation</div>
+              <div style="font-size:0.78rem;color:var(--text-dim);line-height:1.6;">Semantic tags like &lt;nav&gt;, &lt;main&gt; and &lt;section&gt; make pages more accessible and meaningful</div>
+            </div>
+          </div>
+          <div class="learning-item">
+            <div class="learning-icon">🎨</div>
+            <div>
+              <div style="font-size:0.82rem;font-weight:600;color:var(--text);margin-bottom:0.15rem;">CSS brings it to life</div>
+              <div style="font-size:0.78rem;color:var(--text-dim);line-height:1.6;">Flexbox, Grid, transitions and animations let you build beautiful, responsive layouts</div>
+            </div>
+          </div>
+          <div class="learning-item">
+            <div class="learning-icon">⚡</div>
+            <div>
+              <div style="font-size:0.82rem;font-weight:600;color:var(--text);margin-bottom:0.15rem;">Bootstrap saves time</div>
+              <div style="font-size:0.78rem;color:var(--text-dim);line-height:1.6;">Pre-built components and the 12-column grid make responsive design fast — my favourite part of the module!</div>
+            </div>
+          </div>
+          <div class="learning-item">
+            <div class="learning-icon">✨</div>
+            <div>
+              <div style="font-size:0.82rem;font-weight:600;color:var(--text);margin-bottom:0.15rem;">JavaScript makes it interactive</div>
+              <div style="font-size:0.78rem;color:var(--text-dim);line-height:1.6;">DOM manipulation, event listeners and setInterval turned static pages into real working apps</div>
+            </div>
+          </div>
+          <div class="learning-item">
+            <div class="learning-icon">🌐</div>
+            <div>
+              <div style="font-size:0.82rem;font-weight:600;color:var(--text);margin-bottom:0.15rem;">The full stack picture</div>
+              <div style="font-size:0.78rem;color:var(--text-dim);line-height:1.6;">Understanding how frontend, backend and database layers connect helped everything make sense as a whole</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ CONTACT ═══════════════════════════════════ -->
+  <div class="contact-wrap">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <div style="font-size:0.7rem;font-weight:600;color:var(--pink);letter-spacing:0.12em;text-transform:uppercase;border-bottom:1px solid var(--pink-light);padding-bottom:0.2rem;display:inline-block;margin-bottom:0.8rem;">Get In Touch</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:2.2rem;line-height:1.1;margin-bottom:1rem;color:var(--text);">Let's <em style="color:var(--pink);font-style:italic;">Connect</em></h2>
+        <p style="font-size:0.95rem;color:var(--text-dim);line-height:1.85;font-weight:300;">
+          I'm always happy to hear from fellow students, developers, or anyone interested in my work. Whether it's feedback on my portfolio, a question about one of my projects, or just a friendly hello — feel free to reach out!
+        </p>
+      </div>
+
+      <div class="contact-right">
+        <a href="mailto:suprakshya@example.com" class="contact-card">
+          <div class="contact-icon-wrap">✉️</div>
+          <div>
+            <div style="font-size:0.7rem;font-weight:600;color:var(--pink);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.15rem;">Email</div>
+            <div style="font-size:0.85rem;font-weight:500;color:var(--text);">suprakshya@example.com</div>
+          </div>
+        </a>
+
+        <a href="https://github.com/Supriyathapa06" target="_blank" class="contact-card">
+          <div class="contact-icon-wrap">🐙</div>
+          <div>
+            <div style="font-size:0.7rem;font-weight:600;color:var(--pink);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.15rem;">GitHub</div>
+            <div style="font-size:0.85rem;font-weight:500;color:var(--text);">github.com/Supriyathapa06</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer>Made with 🩷 by Suprakshya &nbsp;&middot;&nbsp; <span>Full Stack Development</span></footer>
+
+  <!-- ═══════════════════════════ SCROLL ANIMATION SCRIPT ═══════════════════════════ -->
+  <script>
+    // Intersection Observer for scroll-triggered animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          entry.target.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        }
+      });
+    }, { threshold: 0.15 });
+
+    // Observe section cards (they have inline opacity:0 from animation)
+    document.querySelectorAll('.sec-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      observer.observe(el);
+    });
+
+    // Observe assignment boxes
+    document.querySelectorAll('.assignment-box, .learnings-box').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Observe contact section
+    document.querySelectorAll('.contact-left, .contact-right').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      observer.observe(el);
+    });
+
+    // Parallax blob effect on mouse move
+    document.addEventListener('mousemove', (e) => {
+      const blob1 = document.querySelector('.blob1');
+      const blob2 = document.querySelector('.blob2');
+      const x = e.clientX / window.innerWidth;
+      const y = e.clientY / window.innerHeight;
+      if (blob1) blob1.style.transform = `translateY(${y * -20}px) translateX(${x * 15}px)`;
+      if (blob2) blob2.style.transform = `translateY(${y * 20}px) translateX(${x * -15}px)`;
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Full Stack Development — Suprakshya's ePortfolio</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .flow-diagram {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      margin: 2rem 0;
+    }
+
+    .flow-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--pink);
+      margin-bottom: 1.5rem;
+    }
+
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .flow-box {
+      flex: 1;
+      padding: 1.2rem 1rem;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .flow-box .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .flow-box h4 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.3rem; }
+    .flow-box p  { font-size: 0.75rem; color: var(--text-dim); line-height: 1.4; }
+
+    .flow-box.fe { background: #fff0f7; border: 2px solid #ffd6ec; }
+    .flow-box.be { background: #fff3e8; border: 2px solid #ffdbb8; }
+    .flow-box.db { background: #f0f8ff; border: 2px solid #b8d8ff; }
+
+    .flow-arrow { font-size: 1.3rem; color: var(--pink-light); flex-shrink: 0; }
+
+    .role-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; margin-top: 2rem; }
+
+    .role-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      transition: all 0.3s;
+    }
+
+    .role-card:hover { border-color: var(--pink-light); box-shadow: 0 6px 20px rgba(255,110,180,0.12); transform: translateY(-2px); }
+
+    .role-card .r-icon { font-size: 1.6rem; margin-bottom: 0.6rem; }
+    .role-card h3 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .role-card p  { font-size: 0.8rem; color: var(--text-dim); line-height: 1.6; margin-bottom: 0.8rem; }
+
+    .my-note {
+      background: linear-gradient(135deg, #fff0f7, #ffe8f5);
+      border: 2px dashed var(--pink-light);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      margin-top: 2.5rem;
+      position: relative;
+    }
+
+    .my-note::before {
+      content: '📝 My Notes';
+      position: absolute;
+      top: -0.7rem;
+      left: 1rem;
+      background: var(--pink);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    .my-note p {
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.8;
+      font-style: italic;
+    }
+
+    .my-note p + p { margin-top: 0.6rem; }
+
+    @media (max-width: 768px) {
+      .role-cards { grid-template-columns: 1fr; }
+      .flow { flex-direction: column; }
+      .flow-arrow { transform: rotate(90deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">suprakshya<span>.dev</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="01-fullstack.html" class="active">Full Stack</a></li>
+      <li><a href="02-html.html">HTML</a></li>
+      <li><a href="03-css.html">CSS</a></li>
+      <li><a href="04-bootstrap.html">Bootstrap</a></li>
+      <li><a href="05-javascript.html">JavaScript</a></li>
+    </ul>
+  </nav>
+
+  <main class="page">
+
+    <header class="page-header">
+      <h1 class="page-title">What is <em>Full Stack</em><br/>Development?</h1>
+      <p class="page-intro">
+        Before starting this module I actually had no idea what "full stack" meant, I thought it was just a fancy way of saying you know how to code! But it's actually about understanding <strong>all the different layers</strong> that make a website work, from what you see on screen all the way down to where the data is stored.
+      </p>
+    </header>
+
+    <!-- Flow diagram -->
+    <div class="flow-diagram f2">
+      <div class="flow-label">🔗 How the 3 layers connect</div>
+      <div class="flow">
+        <div class="flow-box fe">
+          <div class="icon">🖥️</div>
+          <h4>Frontend</h4>
+          <p>What the user sees in their browser</p>
+        </div>
+        <div class="flow-arrow">⟷</div>
+        <div class="flow-box be">
+          <div class="icon">⚙️</div>
+          <h4>Backend</h4>
+          <p>The server handles the logic</p>
+        </div>
+        <div class="flow-arrow">⟷</div>
+        <div class="flow-box db">
+          <div class="icon">🗄️</div>
+          <h4>Database</h4>
+          <p>Stores and retrieves data</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 role cards -->
+    <div class="role-cards f3">
+      <div class="role-card">
+        <div class="r-icon">🎨</div>
+        <h3>Frontend</h3>
+        <p>Everything the user interacts with the buttons, layout, colours, animations. Built with HTML, CSS and JavaScript running in the browser.</p>
+        <div class="pills">
+          <span class="pill">HTML</span>
+          <span class="pill">CSS</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">Bootstrap</span>
+          <span class="pill">React</span>
+        </div>
+      </div>
+
+      <div class="role-card">
+        <div class="r-icon">⚙️</div>
+        <h3>Backend</h3>
+        <p>The server-side code that handles requests, checks if you're logged in, applies business rules, and talks to the database on the frontend's behalf.</p>
+        <div class="pills">
+          <span class="pill">Node.js</span>
+          <span class="pill">Python</span>
+          <span class="pill">PHP</span>
+          <span class="pill">Express</span>
+          <span class="pill">APIs</span>
+        </div>
+      </div>
+
+      <div class="role-card">
+        <div class="r-icon">🗄️</div>
+        <h3>Database</h3>
+        <p>Where all the data lives user accounts, posts, product listings, etc. SQL databases use tables; NoSQL ones use flexible documents like JSON.</p>
+        <div class="pills">
+          <span class="pill">MySQL</span>
+          <span class="pill">PostgreSQL</span>
+          <span class="pill">MongoDB</span>
+          <span class="pill">Firebase</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="explain f4">
+      <h4>Why full stack matters 🌸</h4>
+      <ul>
+        <li>A full stack developer can build an entire feature on their own — from the button a user clicks to the database row it creates</li>
+        <li>Understanding all layers makes debugging way easier — you can trace a bug from the screen all the way to the database query</li>
+        <li>Startups especially love full stack devs because one person can handle a lot more of the product</li>
+        <li>Even if you end up specialising later, having a full picture helps you communicate with other developers</li>
+      </ul>
+    </div>
+
+    <!-- Real world examples -->
+    <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;margin:3rem 0 1rem;" class="f4">
+      Real-World Full Stack Apps 🌍
+    </h2>
+    <p style="font-size:0.88rem;color:var(--text-dim);margin-bottom:1.5rem;" class="f4">
+      Every website or app you use every day is built using these exact same layers. Here are some examples:
+    </p>
+
+    <div class="role-cards f4">
+      <div class="role-card">
+        <div class="r-icon">🎵</div>
+        <h3>Spotify</h3>
+        <p><strong style="color:var(--text)">Frontend:</strong> The music player UI, search bar, playlists you see.<br/><br/><strong style="color:var(--text)">Backend:</strong> Handles login, recommends songs, streams audio.<br/><br/><strong style="color:var(--text)">Database:</strong> Stores millions of songs, user accounts, and listening history.</p>
+      </div>
+      <div class="role-card">
+        <div class="r-icon">🛍️</div>
+        <h3>Amazon</h3>
+        <p><strong style="color:var(--text)">Frontend:</strong> Product pages, shopping cart, search results.<br/><br/><strong style="color:var(--text)">Backend:</strong> Processes payments, manages orders, handles stock levels.<br/><br/><strong style="color:var(--text)">Database:</strong> Stores product listings, customer data, and order history.</p>
+      </div>
+      <div class="role-card">
+        <div class="r-icon">📸</div>
+        <h3>Instagram</h3>
+        <p><strong style="color:var(--text)">Frontend:</strong> The feed, stories, explore page, DMs.<br/><br/><strong style="color:var(--text)">Backend:</strong> Handles image uploads, sends notifications, runs the algorithm.<br/><br/><strong style="color:var(--text)">Database:</strong> Stores photos, comments, followers, and likes.</p>
+      </div>
+    </div>
+
+    <!-- Static vs Dynamic -->
+    <div class="card f4" style="margin-top:2rem;">
+      <h3 style="font-family:'Playfair Display',serif;font-weight:700;margin-bottom:0.8rem;">Static vs Dynamic Websites 🆚</h3>
+      <p style="font-size:0.85rem;color:var(--text-dim);margin-bottom:1rem;">Not all websites need a full stack — it depends on what the site needs to do.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <div style="background:var(--pink-pale);border:2px solid var(--border);border-radius:10px;padding:1.2rem;">
+          <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:0.9rem;margin-bottom:0.6rem;color:var(--pink-dark);">📄 Static Website</div>
+          <p style="font-size:0.8rem;color:var(--text-dim);line-height:1.7;">The same HTML is shown to every user. No database needed. Great for portfolios, blogs, and brochure sites. This portfolio is actually a static website!</p>
+          <div class="pills" style="margin-top:0.8rem;"><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">JavaScript</span></div>
+        </div>
+        <div style="background:#f0f8ff;border:2px solid #b8d8ff;border-radius:10px;padding:1.2rem;">
+          <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:0.9rem;margin-bottom:0.6rem;color:#2563eb;">⚡ Dynamic Website</div>
+          <p style="font-size:0.8rem;color:var(--text-dim);line-height:1.7;">Content changes based on who is logged in or what they do. Needs a backend and database. Think social media, online shops, and banking apps.</p>
+          <div class="pills" style="margin-top:0.8rem;"><span class="pill">+ Backend</span><span class="pill">+ Database</span><span class="pill">+ APIs</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Personal note section -->
+    <div class="my-note f4">
+      <p>
+        The thing that clicked for me is thinking about a login page. The frontend is the form I type my email and password into. The backend checks if my password is correct. The database is where my account was saved in the first place. They all need each other!
+      </p>
+      <p>
+        I think front-end is my favourite so far, I love making things look nice. But I'm starting to see why you need to understand the backend too. If I don't know how APIs work, I won't be able to fetch real data from a server into my beautiful UI 😅
+      </p>
+      <p>
+        It was also interesting to realise that this portfolio itself is a static website, it's just HTML, CSS and JavaScript with no backend. But something like a student portal where you log in and see your grades? That needs all three layers working together.
+      </p>
+    </div>
+
+
+  </main>
+
+  <footer>Made with 🩷 by Suprakshya &nbsp;·&nbsp; <span>Full Stack Development</span></footer>
+
+</body>
+</html>
